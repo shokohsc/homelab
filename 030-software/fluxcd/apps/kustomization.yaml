@@ -42,6 +42,8 @@ resources:
   - job-navigator
   - jsoncrack
   - llamacpp
+  - lidarr
+  - lidarr-on-steroids
   - loki
   # - lychee
   - http-echo
