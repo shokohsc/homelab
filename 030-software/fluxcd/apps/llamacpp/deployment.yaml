@@ -100,9 +100,9 @@ spec:
           resources:
             requests:
               cpu: 100m
-              memory: 1064Mi
+              # memory: 1064Mi
             limits:
-              memory: 8192Mi
+              memory: 24576Mi
               nvidia.com/gpu.shared: "1"
               # nvidia.com/gpu: "1"
           volumeMounts:
