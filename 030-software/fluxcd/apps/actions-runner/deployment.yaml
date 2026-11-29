@@ -1,0 +1,111 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: actions-runner
+  labels:
+    stateful: "true"
+spec:
+  replicas: 1
+  revisionHistoryLimit: 0
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: actions-runner
+  template:
+    metadata:
+      labels:
+        app: actions-runner
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1001
+        runAsGroup: 1001
+        fsGroup: 1001
+        seccompProfile:
+          type: RuntimeDefault
+      initContainers:
+        # Registers the runner using a short-lived registration token obtained
+        # with a PAT. The PAT stays in this init container only, so GitHub
+        # Actions job steps never inherit it.
+        - name: configure
+          image: ghcr.io/actions/actions-runner:2.338.2
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            capabilities:
+              drop:
+                - ALL
+          command:
+            - /bin/bash
+            - /scripts/init.sh
+          env:
+            - name: GITHUB_REPOSITORY
+              value: shokohsc/bookmarks
+            - name: RUNNER_NAME
+              value: bookmarks-llm
+            - name: HOME
+              value: /runner
+            - name: GITHUB_PAT
+              valueFrom:
+                secretKeyRef:
+                  name: credentials
+                  key: GITHUB_PAT
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              memory: 512Mi
+          volumeMounts:
+            - name: runner
+              mountPath: /runner
+            - name: scripts
+              mountPath: /scripts
+            - name: tmp
+              mountPath: /tmp
+      containers:
+        - name: actions-runner
+          image: ghcr.io/actions/actions-runner:2.338.2
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            capabilities:
+              drop:
+                - ALL
+          command:
+            - /runner/run.sh
+          env:
+            - name: HOME
+              value: /runner
+            # llm-tagger.js in shokohsc/bookmarks reads these and calls
+            # <OLLAMA_BASE_URL>/api/chat. llama.cpp exposes an Ollama-compatible
+            # API on the in-cluster Service, so no external route is needed.
+            - name: OLLAMA_BASE_URL
+              value: http://llamacpp.llamacpp.svc.cluster.local
+            - name: OLLAMA_MODEL
+              value: Gemma-4-E4B-Uncensored-HauhauCS-Aggressive-Q8_K_P
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 2048Mi
+          volumeMounts:
+            - name: runner
+              mountPath: /runner
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: runner
+          emptyDir: {}
+        - name: tmp
+          emptyDir: {}
+        - name: scripts
+          configMap:
+            name: config
+            defaultMode: 0755
