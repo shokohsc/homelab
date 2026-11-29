@@ -9,9 +9,12 @@ by the Deployment with `--models-preset /app/config.ini`.
 The GPU is an **NVIDIA Tesla P40** (Pascal, `sm_61`, 24 GB), exposed through
 the GPU time-slicer (`nvidia.com/gpu.shared`) on the primary Proxmox node.
 
-- Pascal has **no BF16 support** and very low FP16 throughput. The global
-  preset therefore uses a `q8_0` KV cache and disables flash attention.
-  Flash attention needs an F16/BF16 KV cache and is a poor fit for this GPU.
+- A quantized (`q8_0`/`q4_0`) V cache only exists on llama.cpp's
+  flash-attention path. Setting `flash-attn = off` makes the model fail to
+  load with `quantized V cache requires flash_attn to be enabled`, so flash
+  attention is explicitly enabled. CUDA supports it on Pascal (sm_61,
+  including the P40), and it also avoids reserving the full
+  context x batch score tensor at the 128K/256K windows configured below.
 - Context windows are set to each model's **native** length rather than
   artificially shortened. `n-gpu-layers = auto` plus `fit = on` make llama.cpp
   place layers so weights + KV cache + compute buffers fit VRAM, moving the
