@@ -3,6 +3,8 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: actions-runner
+  annotations:
+    configmap.reloader.stakater.com/reload: "config"
 spec:
   revisionHistoryLimit: 0
   selector:

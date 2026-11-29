@@ -3,7 +3,7 @@ set -euo pipefail
 
 # The image mounts its runner files from a read-only layer. Copy them into the
 # emptyDir shared with the main container so config.sh/run.sh can write state.
-cp -a /home/runner/. /runner/
+cp /home/runner/. /runner/
 
 repo="$GITHUB_REPOSITORY"
 if [[ "$GITHUB_PAT" == "CHANGE_ME" || -z "$GITHUB_PAT" ]]; then
