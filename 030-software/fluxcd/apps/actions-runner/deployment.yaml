@@ -3,13 +3,8 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: actions-runner
-  labels:
-    stateful: "true"
 spec:
-  replicas: 1
   revisionHistoryLimit: 0
-  strategy:
-    type: Recreate
   selector:
     matchLabels:
       app: actions-runner
