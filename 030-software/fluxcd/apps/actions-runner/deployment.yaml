@@ -88,7 +88,8 @@ spec:
             - name: OLLAMA_BASE_URL
               value: http://llamacpp.llamacpp.svc.cluster.local
             - name: OLLAMA_MODEL
-              value: Gemma-4-E4B-Uncensored-HauhauCS-Aggressive-Q8_K_P
+              # value: Gemma-4-E4B-Uncensored-HauhauCS-Aggressive-Q8_K_P
+              value: Qwen3.8-27B-Q4_K_M
           resources:
             requests:
               cpu: 100m
