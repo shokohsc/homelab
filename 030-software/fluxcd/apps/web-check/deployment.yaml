@@ -39,7 +39,7 @@ spec:
               app: web-check
       containers:
         - name: web-check
-          image: lissy93/web-check:latest@sha256:502b8b604c1e03beac766cce7b07db7f8faf7acd03a5be732563279237a6943d
+          image: lissy93/web-check:latest@sha256:2b5c0f0c31763b11eba5cf3109d6ff1dd4df4bdb797fded6169e2067b51ddef2
           imagePullPolicy: Always
           securityContext:
             allowPrivilegeEscalation: false
