@@ -68,8 +68,8 @@ spec:
   config:
     $schema: https://opencode.ai/config.json
     # model: opencode/big-pickle
-    # model: opencode/deepseek-v4.1-flash-free
-    model: opencode/hy4-flash-free
+    model: opencode/deepseek-v4.1-flash-free
+    # model: opencode/hy4-flash-free
     # model: opencode/mimo-v2.6-flash-free
     # model: opencode/jev-1.13-free
     # model: opencode/longcat-2.5-free
@@ -89,6 +89,7 @@ spec:
     # model: llamacpp/Qwen3.8-27B-Q4_K_M
     # model: llamacpp/Qwen3-8B-Q8_0
     # model: llamacpp/qwen2.5-coder-14b-instruct-q8_0
+    # model: llamacpp/Inkling-2-Mini-NVFP4
 
     provider:
       nvidia_custom:

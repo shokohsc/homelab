@@ -9,3 +9,4 @@ resources:
   - pvc.yaml
   - service.yaml
   - secret.yaml
+  - rbac.yaml

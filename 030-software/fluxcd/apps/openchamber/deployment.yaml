@@ -17,7 +17,7 @@ spec:
       labels:
         app: openchamber
     spec:
-      automountServiceAccountToken: false
+      serviceAccountName: openchamber
       securityContext:
         runAsNonRoot: true
         runAsUser: 1000

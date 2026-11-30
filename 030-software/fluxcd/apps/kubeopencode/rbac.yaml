@@ -7,7 +7,7 @@ metadata:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
-  name: view
+  name: kubeopencode-view
 rules:
   - apiGroups: [""]
     resources: ["pods", "pods/log", "services", "nodes", "namespaces", "events", "configmaps", "endpoints"]
@@ -29,7 +29,7 @@ metadata:
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
-  name: view
+  name: kubeopencode-view
 subjects:
 - kind: ServiceAccount
   name: kubeopencode-agent
