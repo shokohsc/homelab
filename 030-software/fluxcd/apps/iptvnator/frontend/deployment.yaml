@@ -79,5 +79,5 @@ spec:
       volumes:
         - name: assets
           image:
-            reference: 4gray/iptvnator:latest@sha256:12e074f2dc2b584e8c869d5b3a0bb9949fabd111c7cfdc01ece778aa7ca99bde
+            reference: 4gray/iptvnator:latest@sha256:7db44c33987591176929d74ff5385e443418d997c486d68bdf2277b0b138c5ba
             pullPolicy: Always
