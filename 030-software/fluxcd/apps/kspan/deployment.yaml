@@ -1,0 +1,46 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kspan
+spec:
+  revisionHistoryLimit: 0
+  selector:
+    matchLabels:
+      app: kspan
+  template:
+    metadata:
+      labels:
+        app: kspan
+    spec:
+      serviceAccountName: kspan
+      automountServiceAccountToken: true
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: kspan
+          image: ghcr.io/honeycombio/kspan/kspan:0.2.1
+          args:
+            - --otlp-addr=tempo.tempo.svc.cluster.local:4317
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            capabilities:
+              drop:
+                - ALL
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          resources:
+            requests:
+              cpu: 100m
+              memory: 30Mi
+            limits:
+              memory: 40Mi

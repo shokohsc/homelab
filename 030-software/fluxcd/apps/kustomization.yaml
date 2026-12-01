@@ -113,3 +113,20 @@ resources:
   - whoami
   - ws-screenshot
   - zipkin
+  - byparr
+  - flaresolverr
+  - bookmarks
+  - eventrouter
+  - gatus
+  - h5ai
+  - kspan
+  - kubernetes-event-exporter
+  - lychee
+  - movie-web
+  - openweather
+  - qbittorrent
+  - quake
+  - static-file-server
+  - tdarr
+  - valheim
+  - whoogle

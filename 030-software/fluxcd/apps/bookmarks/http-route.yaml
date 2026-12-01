@@ -1,0 +1,23 @@
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: bookmarks
+  annotations:
+    dashboard.${domain}/name: bookmarks
+    dashboard.${domain}/url: https://bookmarks.${domain}
+    dashboard.${domain}/icon: bookmark
+spec:
+  hostnames:
+    - bookmarks.${domain}
+  parentRefs:
+    - name: cilium
+      namespace: cilium
+  rules:
+    - backendRefs:
+        - name: bookmarks
+          port: 80
+      matches:
+        - path:
+            type: PathPrefix
+            value: /

@@ -1,0 +1,9 @@
+route:
+  routes:
+    - match:
+        - receiver: stdout
+      drop:
+        - type: Normal
+receivers:
+  - name: stdout
+    stdout: {}

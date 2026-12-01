@@ -1,0 +1,64 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: openweather
+spec:
+  revisionHistoryLimit: 0
+  selector:
+    matchLabels:
+      app: openweather
+  template:
+    metadata:
+      labels:
+        app: openweather
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "9091"
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: openweather
+          image: billykwooten/openweather-exporter:v0.0.14
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            capabilities:
+              drop:
+                - ALL
+          env:
+            - name: OW_APIKEY
+              valueFrom:
+                secretKeyRef:
+                  name: openweather
+                  key: openweather-api-key
+            - name: OW_CITY
+              value: "Etampes, FR"
+            - name: OW_DEGREES_UNIT
+              value: C
+          ports:
+            - name: http
+              containerPort: 9091
+              protocol: TCP
+          livenessProbe:
+            httpGet:
+              path: /metrics
+              port: http
+          readinessProbe:
+            httpGet:
+              path: /metrics
+              port: http
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              memory: 64Mi

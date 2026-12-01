@@ -1,0 +1,23 @@
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: movie-web
+  annotations:
+    dashboard.${domain}/name: movie-web
+    dashboard.${domain}/url: https://movie-web.${domain}
+    dashboard.${domain}/icon: movie
+spec:
+  hostnames:
+    - movie-web.${domain}
+  parentRefs:
+    - name: cilium
+      namespace: cilium
+  rules:
+    - backendRefs:
+        - name: movie-web
+          port: 80
+      matches:
+        - path:
+            type: PathPrefix
+            value: /

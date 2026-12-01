@@ -1,0 +1,7 @@
+endpoints:
+  - name: homelab
+    group: core
+    url: "https://whoami.${domain}"
+    interval: 5m
+    conditions:
+      - "[STATUS] == 200"

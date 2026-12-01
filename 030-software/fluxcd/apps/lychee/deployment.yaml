@@ -1,0 +1,86 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lychee
+spec:
+  revisionHistoryLimit: 0
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: lychee
+  template:
+    metadata:
+      labels:
+        app: lychee
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                topologyKey: kubernetes.io/hostname
+                labelSelector:
+                  matchLabels:
+                    app: lychee
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: lychee
+      containers:
+        - name: lychee
+          image: lycheeorg/lychee:v7.13.1
+          env:
+            - name: APP_URL
+              value: https://lychee.${domain}
+            - name: DB_CONNECTION
+              value: sqlite
+            - name: TIMEZONE
+              value: ${timezone}
+            - name: PUID
+              value: "1000"
+            - name: PGID
+              value: "1000"
+          ports:
+            - name: http
+              containerPort: 80
+              protocol: TCP
+          startupProbe:
+            tcpSocket:
+              port: http
+          livenessProbe:
+            tcpSocket:
+              port: http
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              memory: 1024Mi
+          volumeMounts:
+            - name: data
+              mountPath: /conf
+            - name: uploads
+              mountPath: /uploads
+            - name: sym
+              mountPath: /sym
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: data
+        - name: uploads
+          emptyDir: {}
+        - name: sym
+          emptyDir: {}
