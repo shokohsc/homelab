@@ -71,6 +71,9 @@ spec:
             - "2048"
             # Enable monitoring
             - --metrics
+            - --no-reasoning-preserve
+            - --load-mode
+            - none
           env:
             # - name: "NVIDIA_DRIVER_CAPABILITIES"
             #   value: "compute,utility"
