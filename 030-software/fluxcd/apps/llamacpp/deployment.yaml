@@ -74,6 +74,9 @@ spec:
             - --no-reasoning-preserve
             - --load-mode
             - none
+            - --jinja
+            - --chat-template-kwargs
+            - '{"enable_thinking":false}'
           env:
             # - name: "NVIDIA_DRIVER_CAPABILITIES"
             #   value: "compute,utility"
