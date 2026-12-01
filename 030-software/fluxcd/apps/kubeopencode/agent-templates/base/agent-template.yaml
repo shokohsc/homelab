@@ -89,7 +89,7 @@ spec:
     # model: llamacpp/Qwen3.8-27B-Q4_K_M
     # model: llamacpp/Qwen3-8B-Q8_0
     # model: llamacpp/qwen2.5-coder-14b-instruct-q8_0
-    # model: llamacpp/Inkling-2-Mini-IQ4_NL
+    model: llamacpp/Inkling-2-Mini-IQ4_NL
 
     provider:
       nvidia_custom:
