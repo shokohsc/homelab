@@ -75,8 +75,8 @@ spec:
             - --load-mode
             - none
             - --jinja
-            - --reasoning
-            - off
+            # - --reasoning
+            # - off
           env:
             # - name: "NVIDIA_DRIVER_CAPABILITIES"
             #   value: "compute,utility"
