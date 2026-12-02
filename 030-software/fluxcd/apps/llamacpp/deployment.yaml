@@ -66,17 +66,18 @@ spec:
             - /app/config.ini
             - --models-max
             - "1"
-            # # Preserve VRAM headroom
-            # - --models-memory-margin
-            # - "2048"
+            # Preserve VRAM headroom
+            - --models-memory-margin
+            - "2048"
             # Enable monitoring
             - --metrics
-            - --no-reasoning-preserve
-            - --load-mode
-            - none
-            - --jinja
-            - --chat-template-kwargs
-            - '{"preserve_thinking": true, "enable_thinking":false}'
+            - --verbose
+            # - --no-reasoning-preserve
+            # - --load-mode
+            # - none
+            # - --jinja
+            # - --chat-template-kwargs
+            # - '{"preserve_thinking": true}'
             # - --reasoning
             # - off
             # - --spec-type
