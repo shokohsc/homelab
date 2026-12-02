@@ -66,9 +66,9 @@ spec:
             - /app/config.ini
             - --models-max
             - "1"
-            # Preserve VRAM headroom
-            - --models-memory-margin
-            - "2048"
+            # # Preserve VRAM headroom
+            # - --models-memory-margin
+            # - "2048"
             # Enable monitoring
             - --metrics
             - --no-reasoning-preserve
@@ -77,10 +77,10 @@ spec:
             - --jinja
             # - --reasoning
             # - off
-            - --spec-type
-            - draft-mtp
-            - --spec-draft-n-max
-            - "2"
+            # - --spec-type
+            # - draft-mtp
+            # - --spec-draft-n-max
+            # - "2"
           env:
             # - name: "NVIDIA_DRIVER_CAPABILITIES"
             #   value: "compute,utility"
