@@ -75,6 +75,8 @@ spec:
             - --load-mode
             - none
             - --jinja
+            - --chat-template-kwargs
+            - '{"preserve_thinking": true, "enable_thinking":false}'
             # - --reasoning
             # - off
             # - --spec-type
