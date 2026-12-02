@@ -68,10 +68,9 @@ spec:
             - "1"
             # Preserve VRAM headroom
             - --models-memory-margin
-            - "2048"
+            - "1536"
             # Enable monitoring
             - --metrics
-            - --verbose
             # - --no-reasoning-preserve
             # - --load-mode
             # - none
