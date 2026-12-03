@@ -19,6 +19,10 @@ spec:
       labels:
         app: llamacpp
         policy.gatekeeper.sh/ignore-container-must-have-limits: "true"
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
+        prometheus.io/path: /metrics
     spec:
       automountServiceAccountToken: false
       runtimeClassName: nvidia
