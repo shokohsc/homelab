@@ -71,6 +71,10 @@ spec:
             - "1536"
             # Enable monitoring
             - --metrics
+            - --chat-template-file
+            - /models/templates/qwen-fixed-chat-template.jinja
+            - --reasoning-format
+            - deepseek
             # - --no-reasoning-preserve
             # - --load-mode
             # - none
