@@ -39,7 +39,7 @@ spec:
               app: dossier
       containers:
         - name: dossier
-          image: ghcr.io/aientech/dossier:latest
+          image: ghcr.io/aientech/dossier:v1.15.2
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
