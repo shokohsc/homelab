@@ -283,3 +283,7 @@ spec:
         # proxmox-prometheus:
         #   gnetId: 10347
         #   datasource: Prometheus
+        llamacpp:
+          gnetId: 25591
+          revision: 1
+          datasource: Prometheus

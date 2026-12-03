@@ -19,7 +19,6 @@ configMapGenerator:
   - ./dashboards/profiles-requests.json
   - ./dashboards/pvc-usage.json
   - ./dashboards/squid-dashboard.json
-  - ./dashboards/llamacpp.json
   # - ./dashboards/storage-io-statistics.json
   # - ./dashboards/pod-spread.json
   # - ./dashboards/cert-manager.json
