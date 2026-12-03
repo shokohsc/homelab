@@ -11,6 +11,7 @@ resources:
   - secret.yaml
   - database-roles/atuin.yaml
   - database-roles/buzz.yaml
+  - database-roles/dossier.yaml
   - database-roles/ferretdb.yaml
   - database-roles/job-navigator.yaml
   - database-roles/kaneo.yaml

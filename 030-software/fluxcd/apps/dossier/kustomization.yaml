@@ -8,3 +8,4 @@ resources:
   - service.yaml
   - http-route.yaml
   - secret.yaml
+  - poddisruptionbudget.yaml

@@ -5,7 +5,6 @@ metadata:
 spec:
   endpointSelector: {}
   egress:
-    # DNS
     - toEndpoints:
         - matchLabels:
             io.kubernetes.pod.namespace: kube-system
@@ -19,12 +18,10 @@ spec:
           rules:
             dns:
               - matchPattern: "*"
-    # PostgreSQL
     - toEndpoints:
         - matchLabels:
-            io.kubernetes.pod.namespace: cloudnative-pg
-            cnpg.io/cluster: main
-      toPorts:
-        - ports:
-            - port: "5432"
-              protocol: TCP
+            io.kubernetes.pod.namespace: cnpg-system
+        - matchLabels:
+            io.kubernetes.pod.namespace: llamacpp
+    - toEntities:
+        - world

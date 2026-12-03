@@ -4,7 +4,7 @@ kind: HTTPRoute
 metadata:
   name: dossier
   annotations:
-    dashboard.${domain}/icon: file-document
+    dashboard.${domain}/icon: briefcase
     dashboard.${domain}/name: dossier
     dashboard.${domain}/url: https://dossier.${domain}
 spec:
