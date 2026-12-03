@@ -96,7 +96,7 @@ spec:
             limits:
               memory: 128Mi
         - name: glowing-bear
-          image: j33r/glowing-bear:latest@sha256:f9316581be806cb0b5b6e245e7760e5eef2c4848f236d3441342cca4f9822c65
+          image: j33r/glowing-bear:latest@sha256:3f118aa8ca6974342bfed2565844a66d642a8e992924dda6b121e96b79e241fe
           imagePullPolicy: Always
           securityContext:
             allowPrivilegeEscalation: false
