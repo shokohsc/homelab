@@ -71,12 +71,14 @@ spec:
           volumeMounts:
             - name: shm
               mountPath: /dev/shm
-            - name: tmp
+            - name: temp
               mountPath: /tmp
+            - name: temp
+              mountPath: /cache/invisible-playwright/fonts
       volumes:
         - name: shm
           emptyDir:
             medium: Memory
             sizeLimit: 2Gi
-        - name: tmp
+        - name: temp
           emptyDir: {}
