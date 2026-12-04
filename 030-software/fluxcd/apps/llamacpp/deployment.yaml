@@ -21,8 +21,8 @@ spec:
         policy.gatekeeper.sh/ignore-container-must-have-limits: "true"
       annotations:
         prometheus.io/scrape: "true"
-        prometheus.io/port: "9931"
-        prometheus.io/path: /metrics
+        prometheus.io/port: "8080"
+        prometheus.io/path: /metrics?model=Qwen3.6-35B-A3B-131K
     spec:
       automountServiceAccountToken: false
       runtimeClassName: nvidia
