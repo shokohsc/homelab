@@ -4,7 +4,7 @@ namespace: kubernetes-event-exporter
 resources:
   - namespace.yaml
   - rbac.yaml
-  - https://github.com/mustafaakin/kubernetes-event-exporter/blob/master/deploy/02-deployment.yaml
+  - https://github.com/mustafaakin/kubernetes-event-exporter/raw/refs/heads/master/deploy/02-deployment.yaml
   - service.yaml
   - poddisruptionbudget.yaml
   - cilium-network-policy.yaml
