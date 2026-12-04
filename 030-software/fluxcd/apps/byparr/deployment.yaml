@@ -48,6 +48,11 @@ spec:
             capabilities:
               drop:
                 - ALL
+          env:
+            - name: BROWSER_TIMEZONE
+              value: ${timezone}
+            - name: BROWSER_LOCALE
+              value: fr-FR
           ports:
             - name: http
               containerPort: 8191

@@ -9,7 +9,7 @@ sources:
     method: GET
   metrics:
     type: http_client
-    endpoint: http://127.0.0.1:59779/metrics
+    endpoint: http://127.0.0.1:8080/metrics?model=Qwen3.6-35B-A3B-131K
 
 sinks:
   scrape:
