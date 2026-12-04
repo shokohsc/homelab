@@ -71,8 +71,10 @@ spec:
             limits:
               memory: 2048Mi
           volumeMounts:
-            - name: tmp
+            - name: temp
               mountPath: /tmp
+            - name: temp
+              mountPath: /app/.local
       volumes:
-        - name: tmp
+        - name: temp
           emptyDir: {}

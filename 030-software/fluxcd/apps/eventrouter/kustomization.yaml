@@ -5,8 +5,7 @@ resources:
   - namespace.yaml
   - cilium-network-policy.yaml
   - poddisruptionbudget.yaml
-  # - https://raw.githubusercontent.com/heptiolabs/eventrouter/master/yaml/eventrouter.yaml
-  - https://github.com/grafana/loki/raw/refs/tags/v2.9.17/docs/sources/send-data/promtail/cloud/eks/eventrouter.yaml
+  - https://github.com/kuoss/eventrouter/raw/refs/heads/main/deploy/deploy.yaml
 patchesStrategicMerge:
 - |-
   apiVersion: apps/v1
@@ -45,6 +44,7 @@ patchesStrategicMerge:
                 app: eventrouter
         containers:
           - name: kube-eventrouter
+            image: ghcr.io/kuoss/eventrouter:v0.7.0
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
