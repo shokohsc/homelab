@@ -36,7 +36,6 @@ spec:
                 labelSelector:
                   matchLabels:
                     app: quake
-      automountServiceAccountToken: false
       topologySpreadConstraints:
         - maxSkew: 1
           topologyKey: kubernetes.io/hostname
