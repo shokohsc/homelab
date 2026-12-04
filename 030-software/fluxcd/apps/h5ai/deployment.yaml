@@ -35,8 +35,15 @@ spec:
               app: h5ai
       containers:
         - name: h5ai
-          image: awesometic/h5ai:latest
+          image: awesometic/h5ai-ng:0.31.5
           imagePullPolicy: Always
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            capabilities:
+              drop:
+                - ALL
           env:
             - name: TZ
               value: ${timezone}
