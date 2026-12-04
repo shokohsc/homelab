@@ -149,19 +149,19 @@ spec:
             - name: metrics
               containerPort: 9931
               protocol: TCP
-            - name: http
+            - name: probe
               containerPort: 8000
               protocol: TCP
           startupProbe:
             tcpSocket:
-              port: vector
+              port: probe
           livenessProbe:
             tcpSocket:
-              port: vector
+              port: probe
           readinessProbe:
             httpGet:
               path: /readyz
-              port: http
+              port: probe
           resources:
             requests:
               cpu: 100m
