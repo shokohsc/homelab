@@ -20,6 +20,10 @@ spec:
     spec:
       automountServiceAccountToken: false
       securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
         seccompProfile:
           type: RuntimeDefault
       affinity:
@@ -41,6 +45,13 @@ spec:
       containers:
         - name: lychee
           image: lycheeorg/lychee:v7.13.1
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            capabilities:
+              drop:
+                - ALL
           env:
             - name: APP_URL
               value: https://lychee.${domain}

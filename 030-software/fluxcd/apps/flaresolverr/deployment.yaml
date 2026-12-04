@@ -42,7 +42,7 @@ spec:
           image: ghcr.io/flaresolverr/flaresolverr:v3.5.2
           securityContext:
             allowPrivilegeEscalation: false
-            readOnlyRootFilesystem: false
+            readOnlyRootFilesystem: true
             runAsNonRoot: true
             capabilities:
               drop:

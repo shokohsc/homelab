@@ -44,7 +44,7 @@ spec:
           image: ghcr.io/benbusby/whoogle-search:1.2.4
           securityContext:
             allowPrivilegeEscalation: false
-            readOnlyRootFilesystem: false
+            readOnlyRootFilesystem: true
             runAsNonRoot: true
             capabilities:
               drop:
