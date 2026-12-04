@@ -25,7 +25,7 @@ resources:
   # - deemix
   - deluge
   - descheduler
-  - eventrouter
+  # - eventrouter
   - excalidraw
   - external-dns
   - external-services
