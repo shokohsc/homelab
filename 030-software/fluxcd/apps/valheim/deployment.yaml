@@ -85,7 +85,11 @@ spec:
           volumeMounts:
             - name: data
               mountPath: /config
+            - name: temp
+              mountPath: /tmp
       volumes:
         - name: data
           persistentVolumeClaim:
             claimName: data
+        - name: temp
+          emptyDir: {}
