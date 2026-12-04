@@ -109,7 +109,7 @@ resources:
   # - tempo
   - tinyauth
   - tweetch
-  - valheim
+  # - valheim
   - valkey
   - vaultwarden
   - victoria-metrics
