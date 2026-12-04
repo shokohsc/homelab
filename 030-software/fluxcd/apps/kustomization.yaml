@@ -22,7 +22,6 @@ resources:
   - cyberchef
   - dashboard
   - dossier
-  # - deemix
   - deluge
   - descheduler
   # - eventrouter
@@ -43,7 +42,6 @@ resources:
   - iptvnator
   - job-navigator
   - jsoncrack
-  # - lidarr
   - llamacpp
   - loki
   # - lychee
@@ -84,7 +82,6 @@ resources:
   # - postal
   - prowlarr
   - proxmox
-  # - pyload
   - radarr
   - radio
   - rathole
@@ -117,7 +114,6 @@ resources:
   - web-check
   - webrcade
   - weechat
-  # - wekan
   - whsah
   - whoami
   - ws-screenshot
