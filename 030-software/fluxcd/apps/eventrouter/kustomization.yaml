@@ -49,6 +49,7 @@ patchesStrategicMerge:
                 app: eventrouter
         containers:
           - name: kube-eventrouter
+            image: ghcr.io/kuoss/eventrouter
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
