@@ -3,12 +3,15 @@ kind: Kustomization
 resources:
   - actions-runner
   - adminer
+  - alloy
   - atuin
   - backrest
-  # - blocky
+  - blocky
+  - bookmarks
   - browserless
   - bubbles
   - buzz
+  - byparr
   - cert-manager
   - city-roads
   - cloudflared
@@ -22,13 +25,16 @@ resources:
   # - deemix
   - deluge
   - descheduler
+  - eventrouter
   - excalidraw
   - external-dns
   - external-services
   - fastapi-dls
   # - ferretdb
+  - flaresolverr
   - freellmapi
   - gatekeeper
+  - gatus
   - git-mirror
   - gofer
   - grafana
@@ -41,15 +47,18 @@ resources:
   # - lidarr
   - llamacpp
   - loki
-  - alloy
+  - lychee
+  - h5ai
   - http-echo
   - jellyfin
   - kaneo
   - kaniko
   - karakeep
   - konflate
+  - kspan
   - kube-state-metrics
   - kube-system
+  - kubernetes-event-exporter
   - kubeopencode
   - maddy
   - matrix
@@ -67,6 +76,7 @@ resources:
   - nvidia-device-plugin
   - openchamber
   - opentelemetry
+  - openweather
   - paint
   - pairdrop
   - passed
@@ -77,6 +87,7 @@ resources:
   - prowlarr
   - proxmox
   # - pyload
+  - quake
   - radarr
   - radio
   - rathole
@@ -101,6 +112,7 @@ resources:
   # - tempo
   - tinyauth
   - tweetch
+  - valheim
   - valkey
   - vaultwarden
   - victoria-metrics
@@ -111,22 +123,7 @@ resources:
   # - wekan
   - whsah
   - whoami
+  - whoogle
   - ws-screenshot
   - zipkin
-  - byparr
-  - flaresolverr
-  - bookmarks
-  - eventrouter
-  - gatus
-  - h5ai
-  - kspan
-  - kubernetes-event-exporter
-  - lychee
-  - movie-web
-  - openweather
-  - qbittorrent
-  - quake
-  - static-file-server
-  - tdarr
-  - valheim
-  - whoogle
+

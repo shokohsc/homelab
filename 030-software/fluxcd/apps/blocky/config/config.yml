@@ -5,7 +5,7 @@ upstreams:
     default:
       # - https://d.adguard-dns.com/dns-query/6abe3635
       # - https://d.adguard-dns.com/dns-query/lnx-9ff2f2e9-parano
-      # - https://d.adguard-dns.com/dns-query/lnx-71a98cd8-openbar
+      - https://d.adguard-dns.com/dns-query/lnx-71a98cd8-openbar
       - https://1.1.1.1/dns-query
       # - https://cloudflare-dns.com/dns-query
       # - https://dns11.quad9.net:5053/dns-query
@@ -17,9 +17,9 @@ bootstrapDns:
   # - upstream: https://d.adguard-dns.com/dns-query/lnx-9ff2f2e9-parano
   #   ips:
   #     - 94.140.14.49
-  # - upstream: https://d.adguard-dns.com/dns-query/lnx-71a98cd8-openbar
-  #   ips:
-  #     - 94.140.14.49
+  - upstream: https://d.adguard-dns.com/dns-query/lnx-71a98cd8-openbar
+    ips:
+      - 94.140.14.49
   - upstream: https://1.1.1.1/dns-query
     ips:
       - 1.1.1.1
@@ -28,10 +28,6 @@ bootstrapDns:
   #   ips:
   #     - 104.16.248.249
   #     - 104.16.249.249
-  # - upstream: https://dns11.quad9.net:5053/dns-query
-  #   ips:
-  #     - 9.9.9.11
-  #     - 149.112.112.11
   - upstream: 10.233.0.3
     ips:
     - 10.233.0.3
@@ -210,8 +206,8 @@ customDNS:
     # pi: ${subnet}.90
     ${domain}: ${vip}
 
-# redis:
-#   address: valkey.valkey:6379
+redis:
+  address: valkey.valkey:6379
 
 filtering:
   queryTypes:
@@ -222,20 +218,20 @@ filtering:
 fqdnOnly:
   enable: false
 
-# caching:
-#   minTime: 2s
-#   maxTime: 10s
-#   maxItemsCount: 50
-#   prefetching: true
-#   cacheTimeNegative: 30s
-#   exclude:
-#     - /.*\${domain}$/
-#     - /.*\${publicDomain}$/
+caching:
+  minTime: 2s
+  maxTime: 10s
+  maxItemsCount: 50
+  prefetching: true
+  cacheTimeNegative: 30s
+  exclude:
+    - /.*\${domain}$/
+    - /.*\${publicDomain}$/
 
-# queryLog:
-#   type: postgresql
-#   target: postgres://blocky:blocky@postgresql.postgresql:5432/blocky
-#   logRetentionDays: 1
+queryLog:
+  type: postgresql
+  target: postgres://blocky:blocky@main-rw.cnpg-system:5432/blocky
+  logRetentionDays: 1
 
 conditional:
   mapping:

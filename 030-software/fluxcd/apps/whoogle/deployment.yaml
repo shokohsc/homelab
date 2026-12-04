@@ -41,7 +41,7 @@ spec:
               app: whoogle
       containers:
         - name: whoogle
-          image: benbusby/whoogle-search:1.2.4
+          image: ghcr.io/benbusby/whoogle-search:1.2.4
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: false
@@ -73,7 +73,6 @@ spec:
           resources:
             requests:
               cpu: 100m
-              memory: 128Mi
             limits:
               memory: 512Mi
           volumeMounts:

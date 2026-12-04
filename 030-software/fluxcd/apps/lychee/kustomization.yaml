@@ -9,3 +9,4 @@ resources:
   - poddisruptionbudget.yaml
   - pvc.yaml
   - service.yaml
+  - secret.yaml

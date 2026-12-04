@@ -43,7 +43,7 @@ spec:
               app: gatus
       containers:
         - name: gatus
-          image: twinproduction/gatus:v5.38.0
+          image: ghcr.io/twin/gatus:v5.38.0
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
@@ -76,7 +76,6 @@ spec:
           resources:
             requests:
               cpu: 100m
-              memory: 64Mi
             limits:
               memory: 128Mi
       volumes:

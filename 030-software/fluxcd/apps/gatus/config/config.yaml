@@ -1,7 +1,18 @@
 endpoints:
-  - name: homelab
+  - name: api-flim-ai
     group: core
-    url: "https://whoami.${domain}"
-    interval: 5m
+    url: "https://api.flim.ai/2.0.0/status"
+    interval: 1m
     conditions:
-      - "[STATUS] == 200"
+      - "[STATUS] == 404"
+    # alerts:
+    #   - type: matrix
+    #     enabled: true
+
+storage:
+  type: postgres
+  path: "postgres://gatus:gatus@main-rw.cnpg-system.svc.cluster.local:5432/gatus?sslmode=disable"
+
+# alerting:
+#   matrix:
+#     webhook-url: "http://matrix.matrix.svc.cluster.local

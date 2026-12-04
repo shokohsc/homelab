@@ -1,9 +1,0 @@
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: eventrouter
-data:
-  config.json: |-
-    {
-      "sink": "stdout"
-    }

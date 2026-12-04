@@ -2,9 +2,9 @@
 apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
-  name: qbittorrent
+  name: kubernetes-event-exporter
 spec:
   minAvailable: 1
   selector:
     matchLabels:
-      app: qbittorrent
+      app: kubernetes-event-exporter

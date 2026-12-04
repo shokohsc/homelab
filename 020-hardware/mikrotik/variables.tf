@@ -68,7 +68,7 @@ variable "upstream_primary_dns" {
 
 variable "upstream_secondary_dns" {
   type        = string
-  default     = "9.9.9.9"
+  default     = "8.8.8.8"
   description = "Secondary upstream DNS server"
 }
 

@@ -3,6 +3,9 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: lychee
+  labels:
+    stateful: "true"
+    nfs-genji: "true"
 spec:
   revisionHistoryLimit: 0
   strategy:
@@ -42,13 +45,34 @@ spec:
             - name: APP_URL
               value: https://lychee.${domain}
             - name: DB_CONNECTION
-              value: sqlite
+              value: 'pgsql'
+            - name: DB_HOST
+              value: main-rw.cnpg-system
+            - name: DB_PORT
+              value: '5432'
+            - name: DB_DATABASE
+              value: lychee
+            - name: DB_USERNAME
+              value: lychee
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: lychee
+                  key: database-password
             - name: TIMEZONE
               value: ${timezone}
             - name: PUID
               value: "1000"
             - name: PGID
               value: "1000"
+            - name: CACHE_DRIVER
+              value: redis
+            - name: REDIS_HOST
+              value: valkey.valkey.svc.cluster.local
+            - name: SESSION_DRIVER
+              value: redis
+            - name: LIVEWIRE_ENABLED
+              value: 'true'
           ports:
             - name: http
               containerPort: 80
@@ -76,6 +100,8 @@ spec:
               mountPath: /uploads
             - name: sym
               mountPath: /sym
+            - name: genji
+              mountPath: /pictures
       volumes:
         - name: data
           persistentVolumeClaim:
@@ -84,3 +110,7 @@ spec:
           emptyDir: {}
         - name: sym
           emptyDir: {}
+        - name: genji
+          nfs:
+            server: genji.${domain}
+            path: /photos

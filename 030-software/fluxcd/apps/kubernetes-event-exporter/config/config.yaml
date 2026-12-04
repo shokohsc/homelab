@@ -1,9 +1,20 @@
 route:
   routes:
     - match:
-        - receiver: stdout
+        - receiver: vector
       drop:
         - type: Normal
 receivers:
-  - name: stdout
-    stdout: {}
+  - name: vector
+    webhook:
+      endpoint: 'http://vector.kubernetes-event-exporter:9000'
+      layout:
+        message: '{{ .Message }}'
+        reason: '{{ .Reason }}'
+        count: '{{ .Count }}'
+        involvedObjectApiVersion: '{{ .InvolvedObject.APIVersion }}'
+        involvedObjectKind: '{{ .InvolvedObject.Kind }}'
+        involvedObjectName: '{{ .InvolvedObject.Name }}'
+        involvedObjectNamespace: '{{ .InvolvedObject.Namespace }}'
+        sourceComponent: '{{ .Source.Component }}'
+        sourceHost: '{{ .Source.Host }}'

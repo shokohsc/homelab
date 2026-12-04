@@ -39,7 +39,7 @@ spec:
               app: byparr
       containers:
         - name: byparr
-          image: ghcr.io/thephaseless/byparr:main
+          image: ghcr.io/thephaseless/byparr:3.1.1
           imagePullPolicy: Always
           securityContext:
             allowPrivilegeEscalation: false
