@@ -3,6 +3,8 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: dossier
+  labels:
+    stateful: "true"
 spec:
   revisionHistoryLimit: 0
   selector:
@@ -84,3 +86,14 @@ spec:
             requests:
               memory: 256Mi
               cpu: 100m
+          volumeMounts:
+            - name: backups
+              mountPath: /data/backups
+            - name: temp
+              mountPath: /tmp
+      volumes:
+        - name: backups
+          persistentVolumeClaim:
+            claimName: backups
+        - name: temp
+          emptyDir: {}

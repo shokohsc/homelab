@@ -9,3 +9,4 @@ resources:
   - http-route.yaml
   - secret.yaml
   - poddisruptionbudget.yaml
+  - pvc.yaml
