@@ -122,7 +122,6 @@ resources:
   # - wekan
   - whsah
   - whoami
-  - whoogle
   - ws-screenshot
   - zipkin
 
