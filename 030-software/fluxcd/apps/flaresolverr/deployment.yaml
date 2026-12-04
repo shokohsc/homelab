@@ -75,6 +75,8 @@ spec:
               mountPath: /tmp
             - name: temp
               mountPath: /app/.local
+            - name: temp
+              mountPath: /app/chromedriver
       volumes:
         - name: temp
           emptyDir: {}

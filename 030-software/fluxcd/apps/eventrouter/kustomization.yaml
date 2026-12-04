@@ -6,6 +6,11 @@ resources:
   - cilium-network-policy.yaml
   - poddisruptionbudget.yaml
   - https://github.com/kuoss/eventrouter/raw/refs/heads/main/deploy/deploy.yaml
+
+images:
+  - name: ghcr.io/kuoss/eventrouter
+    newTag: v0.7.0
+
 patchesStrategicMerge:
 - |-
   apiVersion: apps/v1
@@ -44,7 +49,6 @@ patchesStrategicMerge:
                 app: eventrouter
         containers:
           - name: kube-eventrouter
-            image: ghcr.io/kuoss/eventrouter:v0.7.0
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
@@ -52,7 +56,6 @@ patchesStrategicMerge:
               capabilities:
                 drop:
                   - ALL
-
             resources:
               requests:
                 cpu: 100m

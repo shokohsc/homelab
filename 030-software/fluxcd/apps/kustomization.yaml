@@ -48,7 +48,6 @@ resources:
   - llamacpp
   - loki
   - lychee
-  - h5ai
   - http-echo
   - jellyfin
   - kaneo
