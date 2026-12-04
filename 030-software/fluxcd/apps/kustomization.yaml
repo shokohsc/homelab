@@ -87,7 +87,6 @@ resources:
   - prowlarr
   - proxmox
   # - pyload
-  - quake
   - radarr
   - radio
   - rathole

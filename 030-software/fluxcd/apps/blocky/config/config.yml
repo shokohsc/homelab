@@ -225,8 +225,8 @@ caching:
   prefetching: true
   cacheTimeNegative: 30s
   exclude:
-    - /.*\${domain}$/
-    - /.*\${publicDomain}$/
+    - /.*${domain}$/
+    - /.*${publicDomain}$/
 
 queryLog:
   type: postgresql
