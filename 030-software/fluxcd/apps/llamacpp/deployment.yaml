@@ -7,6 +7,7 @@ metadata:
     configmap.reloader.stakater.com/reload: "config"
   labels:
     stateful: "true"
+    nfs-genji: "true"
 spec:
   strategy:
     type: Recreate
@@ -51,7 +52,7 @@ spec:
               app: llamacpp
       containers:
         - name: llamacpp
-          image: ghcr.io/ggml-org/llama.cpp:server-cuda12-b12888
+          image: ghcr.io/ggml-org/llama.cpp:server-cuda12-v1.1.1
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
@@ -128,53 +129,21 @@ spec:
           volumeMounts:
             - name: models
               mountPath: /models
+            - name: genji
+              mountPath: /mnt/genji
             - name: tmp
               mountPath: /tmp
             - name: config
               mountPath: /app/config.ini
               subPath: config.ini
-        - name: vector
-          image: timberio/vector:0.59.0-alpine
-          securityContext:
-            allowPrivilegeEscalation: false
-            readOnlyRootFilesystem: true
-            runAsNonRoot: true
-            capabilities:
-              drop:
-                - ALL
-          args:
-            - --config
-            - /etc/vector/vector.yaml
-          ports:
-            - name: metrics
-              containerPort: 9931
-              protocol: TCP
-            - name: probe
-              containerPort: 8000
-              protocol: TCP
-          startupProbe:
-            tcpSocket:
-              port: probe
-          livenessProbe:
-            tcpSocket:
-              port: probe
-          readinessProbe:
-            httpGet:
-              path: /readyz
-              port: probe
-          resources:
-            requests:
-              cpu: 100m
-            limits:
-              memory: 128Mi
-          volumeMounts:
-            - name: config
-              mountPath: /etc/vector/vector.yaml
-              subPath: vector.yaml
       volumes:
         - name: models
           persistentVolumeClaim:
             claimName: models
+        - name: genji
+          nfs:
+            server: genji.${domain}
+            path: /ggufs
         - name: tmp
           emptyDir:
             medium: Memory

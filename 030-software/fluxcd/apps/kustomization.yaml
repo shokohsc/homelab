@@ -11,7 +11,6 @@ resources:
   - browserless
   - bubbles
   - buzz
-  - byparr
   - cert-manager
   - city-roads
   - cloudflared
@@ -118,4 +117,3 @@ resources:
   - whoami
   - ws-screenshot
   - zipkin
-
