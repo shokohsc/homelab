@@ -1,0 +1,10 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: valheim
+resources:
+  - cilium-network-policy.yaml
+  - deployment.yaml
+  - namespace.yaml
+  - pvc.yaml
+  - secret.yaml
+  - service.yaml

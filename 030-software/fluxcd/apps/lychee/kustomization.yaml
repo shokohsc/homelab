@@ -1,0 +1,12 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: lychee
+resources:
+  - cilium-network-policy.yaml
+  - deployment.yaml
+  - http-route.yaml
+  - namespace.yaml
+  - poddisruptionbudget.yaml
+  - pvc.yaml
+  - service.yaml
+  - secret.yaml

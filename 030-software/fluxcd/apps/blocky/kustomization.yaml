@@ -3,9 +3,11 @@ kind: Kustomization
 namespace: blocky
 resources:
   - namespace.yaml
+  - cilium-network-policy.yaml
   - service.yaml
   - deployment.yaml
   - http-route.yaml
+  - poddisruptionbudget.yaml
 configMapGenerator:
 - name: config
   files:

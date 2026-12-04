@@ -1,0 +1,22 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: valheim
+spec:
+  type: ClusterIP
+  ports:
+    - port: 2456
+      targetPort: game1
+      protocol: UDP
+      name: game1
+    - port: 2457
+      targetPort: game2
+      protocol: UDP
+      name: game2
+    - port: 2458
+      targetPort: game3
+      protocol: UDP
+      name: game3
+  selector:
+    app: valheim

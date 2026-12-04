@@ -1,0 +1,105 @@
+data_dir: /var/lib/vector
+sources:
+  event-exporter:
+    type: http_server
+    path: "/"
+    strict_path: false
+    address: 0.0.0.0:9000
+    encoding: json
+    method: POST
+
+transforms:
+  filter-probes:
+    type: filter
+    inputs:
+    - event-exporter
+    condition: false == match!(.message, r'ness probe failed')
+
+  remap-sidekick:
+    type: remap
+    inputs:
+    - filter-probes
+    source: |-
+      . = {
+        "message": .message,
+        "reason": .reason,
+        "count": .count,
+        "involvedObjectApiVersion": .involvedObjectApiVersion,
+        "involvedObjectKind": .involvedObjectKind,
+        "involvedObjectName": .involvedObjectName,
+        "involvedObjectNamespace": .involvedObjectNamespace,
+        "sourceComponent": .sourceComponent,
+        "sourceHost": .sourceHost
+      }
+
+  remap-mattermost:
+    type: remap
+    inputs:
+    - filter-probes
+    source: |-
+      . = {
+        "channel_id": "crnubrzjp7b57eqg3ptiht1fra",
+        "message": "",
+        "props": {
+          "attachments": [
+            {
+              "color": "warning",
+              "fields": [
+                {
+                  "title": .reason+" "+.involvedObjectApiVersion+"/"+.involvedObjectKind,
+                  "value": .reason+" occurred in "+.involvedObjectKind+": *"+.involvedObjectNamespace+"/"+.involvedObjectName+"* "+.count+" time(s) ```"+.message+"```"
+                }
+              ],
+              "footer": .sourceComponent+"/"+.sourceHost
+            }
+          ]
+        } ?? {}
+      }
+
+sinks:
+  sidekick:
+    type: http
+    framing:
+      method: newline_delimited
+    batch:
+      max_events: 1
+    method: post
+    inputs:
+      - remap-sidekick
+    encoding:
+      codec: json
+    uri: http://api.sidekick:3000/kubernetesevents/event
+    request:
+      headers:
+        User-Agent: kubernetes-event-exporter/v0.11
+
+  mattermost:
+    type: http
+    framing:
+      method: newline_delimited
+    batch:
+      max_events: 1
+    method: post
+    auth:
+      strategy: bearer
+      token: krsq819piibubda57swuidwqoa
+    inputs:
+      - remap-mattermost
+    encoding:
+      codec: json
+    uri: http://mattermost.mattermost:8065/api/v4/posts
+    request:
+      headers:
+        User-Agent: kubernetes-event-exporter/v0.11
+  
+  loki:
+    type: loki
+    inputs:
+      - remap-sidekick
+      - remap-mattermost
+    endpoint: "http://loki-gateway.loki.svc.cluster.local"
+    encoding:
+      codec: json
+    labels:
+      job: loki-kube-event-exporter
+      container: event-exporter

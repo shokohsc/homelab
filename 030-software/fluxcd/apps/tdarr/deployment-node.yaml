@@ -1,0 +1,63 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tdarr-node
+spec:
+  revisionHistoryLimit: 0
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: tdarr-node
+  template:
+    metadata:
+      labels:
+        app: tdarr-node
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: tdarr-node
+          image: ghcr.io/haveagitgat/tdarr_node:latest
+          env:
+            - name: TZ
+              value: ${timezone}
+            - name: serverIP
+              value: tdarr
+            - name: serverPort
+              value: "8266"
+            - name: nodeID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 2048Mi
+          volumeMounts:
+            - name: config
+              mountPath: /app/configs
+              subPath: configs
+            - name: config
+              mountPath: /app/logs
+              subPath: logs
+            - name: cache
+              mountPath: /temp
+            - name: downloads
+              mountPath: /media/downloads
+      volumes:
+        - name: config
+          persistentVolumeClaim:
+            claimName: config
+        - name: cache
+          persistentVolumeClaim:
+            claimName: cache
+        - name: downloads
+          nfs:
+            server: ${nfsDownloadsServer}
+            path: /

@@ -1,0 +1,135 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: kubernetes-event-exporter
+resources:
+  - namespace.yaml
+  - rbac.yaml
+  - https://github.com/mustafaakin/kubernetes-event-exporter/blob/master/deploy/02-deployment.yaml
+  - service.yaml
+  - poddisruptionbudget.yaml
+  - cilium-network-policy.yaml
+configMapGenerator:
+- name: event-exporter-cfg
+  files:
+  - ./config/config.yaml
+- name: vector
+  files:
+  - ./config/vector.yaml
+generatorOptions:
+  disableNameSuffixHash: true
+commonLabels:
+  app: kubernetes-event-exporter
+
+patches:
+- target:
+    kind: Deployment
+    name: event-exporter
+  patch: |
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: event-exporter
+      annotations:
+        configmap.reloader.stakater.com/reload: event-exporter-cfg,vector
+    spec:
+      revisionHistoryLimit: 0
+      template:
+        metadata:
+          labels:
+            app: event-exporter
+            version: v1
+          annotations:
+            prometheus.io/scrape: 'true'
+            prometheus.io/port: '2112'
+            prometheus.io/path: '/metrics'
+        spec:
+          serviceAccountName: event-exporter
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+            fsGroup: 1000
+            seccompProfile:
+              type: RuntimeDefault
+          affinity:
+            podAntiAffinity:
+              preferredDuringSchedulingIgnoredDuringExecution:
+                - weight: 100
+                  podAffinityTerm:
+                    topologyKey: "kubernetes.io/hostname"
+                    labelSelector:
+                      matchLabels:
+                        app: kubernetes-event-router
+          topologySpreadConstraints:
+            - maxSkew: 1
+              topologyKey: kubernetes.io/hostname
+              whenUnsatisfiable: ScheduleAnyway
+              labelSelector:
+                matchLabels:
+                  app: kubernetes-event-router
+          containers:
+            - name: event-exporter
+              # image: ghcr.io/opsgenie/kubernetes-event-exporter:v0.11
+              image: ghcr.io/resmoio/kubernetes-event-exporter:latest
+              imagePullPolicy: Always
+              args:
+                - -conf=/data/config.yaml
+              volumeMounts:
+                - mountPath: /data
+                  name: cfg
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                runAsNonRoot: true
+                capabilities:
+                  drop:
+                    - ALL
+              resources:
+                requests:
+                  cpu: 100m
+                limits:
+                  memory: 256Mi
+            - name: vector
+              image: timberio/vector:0.59.0-alpine
+              args:
+                - --config
+                - /etc/vector/vector.yaml
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                runAsNonRoot: true
+                capabilities:
+                  drop:
+                    - ALL
+              ports:
+                - name: vector
+                  containerPort: 9000
+                  protocol: TCP
+              startupProbe:
+                tcpSocket:
+                  port: vector
+              livenessProbe:
+                tcpSocket:
+                  port: vector
+              readinessProbe:
+                tcpSocket:
+                  port: vector
+              resources:
+                requests:
+                  cpu: 10m
+                  memory: 64M
+                limits:
+                  cpu: 100m
+                  memory: 1024M
+              volumeMounts:
+                - name: config
+                  mountPath: /etc/vector/vector.yaml
+                  subPath: vector.yaml
+          volumes:
+            - name: cfg
+              configMap:
+                name: event-exporter-cfg
+            - name: config
+              configMap:
+                name: vector
+                defaultMode: 0644

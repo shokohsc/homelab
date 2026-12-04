@@ -7,7 +7,7 @@ metadata:
     lbipam.cilium.io/ips: ${subnet}.22
     lbipam.cilium.io/sharing-key: dns
   labels:
-    app.kubernetes.io/name: blocky
+    app: blocky
     vlan: lb
 spec:
   type: LoadBalancer
@@ -22,7 +22,7 @@ spec:
       protocol: UDP
       name: dot-udp
   selector:
-    app.kubernetes.io/name: blocky
+    app: blocky
 ---
 apiVersion: v1
 kind: Service
@@ -32,7 +32,7 @@ metadata:
     lbipam.cilium.io/ips: ${subnet}.22
     lbipam.cilium.io/sharing-key: dns
   labels:
-    app.kubernetes.io/name: blocky
+    app: blocky
     vlan: lb
 spec:
   type: LoadBalancer
@@ -51,7 +51,7 @@ spec:
       protocol: TCP
       name: doh
   selector:
-    app.kubernetes.io/name: blocky
+    app: blocky
 ---
 apiVersion: v1
 kind: Service
@@ -61,7 +61,7 @@ metadata:
     lbipam.cilium.io/ips: ${subnet}.23
     lbipam.cilium.io/sharing-key: dnsFailOver
   labels:
-    app.kubernetes.io/name: blocky
+    app: blocky
     vlan: lb
 spec:
   type: LoadBalancer
@@ -76,7 +76,7 @@ spec:
       protocol: UDP
       name: dot-udp
   selector:
-    app.kubernetes.io/name: blocky
+    app: blocky
 ---
 apiVersion: v1
 kind: Service
@@ -86,7 +86,7 @@ metadata:
     lbipam.cilium.io/ips: ${subnet}.23
     lbipam.cilium.io/sharing-key: dnsFailOver
   labels:
-    app.kubernetes.io/name: blocky
+    app: blocky
     vlan: lb
 spec:
   type: LoadBalancer
@@ -105,14 +105,14 @@ spec:
       protocol: TCP
       name: doh
   selector:
-    app.kubernetes.io/name: blocky
+    app: blocky
 ---
 apiVersion: v1
 kind: Service
 metadata:
   name: blocky
   labels:
-    app.kubernetes.io/name: blocky
+    app: blocky
 spec:
   type: ClusterIP
   ports:
@@ -121,4 +121,4 @@ spec:
       protocol: TCP
       name: http
   selector:
-    app.kubernetes.io/name: blocky
+    app: blocky

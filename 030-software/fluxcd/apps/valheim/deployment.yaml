@@ -1,0 +1,63 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: valheim
+  labels:
+    stateful: "true"
+spec:
+  revisionHistoryLimit: 0
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: valheim
+  template:
+    metadata:
+      labels:
+        app: valheim
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: valheim
+          image: ghcr.io/lloesche/valheim-server:latest
+          env:
+            - name: SERVER_NAME
+              value: homelab
+            - name: WORLD_NAME
+              value: homelab
+            - name: SERVER_PUBLIC
+              value: "false"
+            - name: SERVER_PASS
+              valueFrom:
+                secretKeyRef:
+                  name: valheim
+                  key: server-password
+            - name: TZ
+              value: ${timezone}
+          ports:
+            - name: game1
+              containerPort: 2456
+              protocol: UDP
+            - name: game2
+              containerPort: 2457
+              protocol: UDP
+            - name: game3
+              containerPort: 2458
+              protocol: UDP
+          resources:
+            requests:
+              cpu: 100m
+              memory: 2048Mi
+            limits:
+              memory: 8192Mi
+          volumeMounts:
+            - name: data
+              mountPath: /config
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: data

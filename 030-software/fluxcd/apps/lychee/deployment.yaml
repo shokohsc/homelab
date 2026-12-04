@@ -1,0 +1,116 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lychee
+  labels:
+    stateful: "true"
+    nfs-genji: "true"
+spec:
+  revisionHistoryLimit: 0
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: lychee
+  template:
+    metadata:
+      labels:
+        app: lychee
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                topologyKey: kubernetes.io/hostname
+                labelSelector:
+                  matchLabels:
+                    app: lychee
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: lychee
+      containers:
+        - name: lychee
+          image: lycheeorg/lychee:v7.13.1
+          env:
+            - name: APP_URL
+              value: https://lychee.${domain}
+            - name: DB_CONNECTION
+              value: 'pgsql'
+            - name: DB_HOST
+              value: main-rw.cnpg-system
+            - name: DB_PORT
+              value: '5432'
+            - name: DB_DATABASE
+              value: lychee
+            - name: DB_USERNAME
+              value: lychee
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: lychee
+                  key: database-password
+            - name: TIMEZONE
+              value: ${timezone}
+            - name: PUID
+              value: "1000"
+            - name: PGID
+              value: "1000"
+            - name: CACHE_DRIVER
+              value: redis
+            - name: REDIS_HOST
+              value: valkey.valkey.svc.cluster.local
+            - name: SESSION_DRIVER
+              value: redis
+            - name: LIVEWIRE_ENABLED
+              value: 'true'
+          ports:
+            - name: http
+              containerPort: 80
+              protocol: TCP
+          startupProbe:
+            tcpSocket:
+              port: http
+          livenessProbe:
+            tcpSocket:
+              port: http
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              memory: 1024Mi
+          volumeMounts:
+            - name: data
+              mountPath: /conf
+            - name: uploads
+              mountPath: /uploads
+            - name: sym
+              mountPath: /sym
+            - name: genji
+              mountPath: /pictures
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: data
+        - name: uploads
+          emptyDir: {}
+        - name: sym
+          emptyDir: {}
+        - name: genji
+          nfs:
+            server: genji.${domain}
+            path: /photos
