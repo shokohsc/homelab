@@ -31,7 +31,6 @@ resources:
   - external-services
   - fastapi-dls
   # - ferretdb
-  - flaresolverr
   - freellmapi
   - gatekeeper
   - gatus

@@ -12,7 +12,7 @@ sources:
     endpoint: http://127.0.0.1:59779/metrics
 
 sinks:
-  metrics:
+  scrape:
     type: http
     inputs:
       - metrics
