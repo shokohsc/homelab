@@ -1,0 +1,21 @@
+data_dir: /var/lib/vector
+sources:
+  probe:
+    type: http_server
+    path: "/readyz"
+    strict_path: false
+    address: 0.0.0.0:8000
+    encoding: json
+    method: GET
+  metrics:
+    type: http_client
+    endpoint: http://127.0.0.1:59779/metrics
+
+sinks:
+  metrics:
+    type: http
+    inputs:
+      - metrics
+    encoding:
+      codec: text
+    uri: http://127.0.0.1:9931/metrics

@@ -21,7 +21,7 @@ spec:
         policy.gatekeeper.sh/ignore-container-must-have-limits: "true"
       annotations:
         prometheus.io/scrape: "true"
-        prometheus.io/port: "59779"
+        prometheus.io/port: "9931"
         prometheus.io/path: /metrics
     spec:
       automountServiceAccountToken: false
@@ -133,6 +133,44 @@ spec:
             - name: config
               mountPath: /app/config.ini
               subPath: config.ini
+        - name: vector
+          image: timberio/vector:0.59.0-alpine
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            capabilities:
+              drop:
+                - ALL
+          args:
+            - --config
+            - /etc/vector/vector.yaml
+          ports:
+            - name: metrics
+              containerPort: 9931
+              protocol: TCP
+            - name: http
+              containerPort: 8000
+              protocol: TCP
+          startupProbe:
+            tcpSocket:
+              port: vector
+          livenessProbe:
+            tcpSocket:
+              port: vector
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+          resources:
+            requests:
+              cpu: 100m
+            limits:
+              memory: 128Mi
+          volumeMounts:
+            - name: config
+              mountPath: /etc/vector/vector.yaml
+              subPath: vector.yaml
       volumes:
         - name: models
           persistentVolumeClaim:

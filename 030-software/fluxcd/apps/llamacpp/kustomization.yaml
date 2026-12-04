@@ -14,5 +14,6 @@ configMapGenerator:
 - name: config
   files:
   - ./config/config.ini
+  - ./config/vector.yaml
 generatorOptions:
   disableNameSuffixHash: true
