@@ -46,7 +46,7 @@ resources:
   # - lidarr
   - llamacpp
   - loki
-  - lychee
+  # - lychee
   - http-echo
   - jellyfin
   - kaneo
