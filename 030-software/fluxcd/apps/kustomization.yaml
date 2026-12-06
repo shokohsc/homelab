@@ -69,7 +69,7 @@ resources:
   - nosterm
   # - nostr-gateway
   - nvidia-device-plugin
-  - openchamber
+  # - openchamber
   - opentelemetry
   - openweather
   - paint
