@@ -83,7 +83,6 @@ resources:
   # - postal
   - prowlarr
   - proxmox
-  - quakejs
   - radarr
   - radio
   - rathole
