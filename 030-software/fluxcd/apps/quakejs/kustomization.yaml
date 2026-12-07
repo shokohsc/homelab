@@ -10,6 +10,7 @@ resources:
   - http-route.yaml
 configMapGenerator:
 - name: config
-  env: ./config/server.cfg
+  files:
+  - ./config/server.cfg
 generatorOptions:
   disableNameSuffixHash: true
