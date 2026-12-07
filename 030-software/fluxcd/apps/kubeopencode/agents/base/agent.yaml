@@ -10,3 +10,11 @@ spec:
   share:
     allowedIPs:
       - 10.244.0.0/16
+  extraPorts:
+    - name: vscode
+      port: 8080
+  podSpec:
+    lifecycle:
+      postStart:
+        exec:
+          command: ["/usr/local/bin/start-code-server.sh"]
