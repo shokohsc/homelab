@@ -46,7 +46,7 @@ spec:
               app: karakeep
       containers:
         - name: karakeep
-          image: ghcr.io/karakeep-app/karakeep:0.35.0
+          image: ghcr.io/karakeep-app/karakeep:0.36.0
           securityContext:
             allowPrivilegeEscalation: false
             # readOnlyRootFilesystem: true
