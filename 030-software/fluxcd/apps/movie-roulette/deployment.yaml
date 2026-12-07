@@ -83,7 +83,7 @@ spec:
                   key: tmdb-api-key
           ports:
             - name: http
-              containerPort: 8484
+              containerPort: 4000
               protocol: TCP
           startupProbe:
             tcpSocket:
