@@ -120,7 +120,7 @@ spec:
             - /etc/vector/vector.yaml
           resources:
             limits:
-              memory: 128Mi
+              memory: 256Mi
             requests:
               cpu: 100m
           volumeMounts:
