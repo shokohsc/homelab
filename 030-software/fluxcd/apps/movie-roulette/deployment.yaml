@@ -1,0 +1,109 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: movie-roulette
+  labels:
+    stateful: "true"
+spec:
+  revisionHistoryLimit: 0
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: movie-roulette
+  template:
+    metadata:
+      labels:
+        app: movie-roulette
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                topologyKey: kubernetes.io/hostname
+                labelSelector:
+                  matchLabels:
+                    app: movie-roulette
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: movie-roulette
+      containers:
+        - name: movie-roulette
+          image: ghcr.io/sahara101/movie-roulette:v5.5.7
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            capabilities:
+              drop:
+                - ALL
+          env:
+            - name: CORS_ALLOWED_ORIGINS
+              value: https://movie-roulette.${domain}
+            - name: DISABLE_SETTINGS
+              value: "FALSE"
+            - name: AUTH_ENABLED
+              value: "FALSE"
+            - name: AUTH_SESSION_LIFETIME
+              value: "86400"
+            - name: AUTH_PASSKEY_ENABLED
+              value: "FALSE"
+            - name: PLEX_URL
+              value: http://plex.plex.svc.cluster.local:32400
+            - name: PLEX_MOVIE_LIBRARIES
+              value: "Movies"
+            - name: FLASK_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: movie-roulette
+                  key: flask-secret
+            - name: PLEX_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: movie-roulette
+                  key: plex-token
+            - name: TMDB_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: movie-roulette
+                  key: tmdb-api-key
+          ports:
+            - name: http
+              containerPort: 8484
+              protocol: TCP
+          startupProbe:
+            tcpSocket:
+              port: http
+          livenessProbe:
+            tcpSocket:
+              port: http
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+          volumeMounts:
+            - name: data
+              mountPath: /app/data
+          resources:
+            requests:
+              cpu: 100m
+            limits:
+              memory: 64Mi
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: data

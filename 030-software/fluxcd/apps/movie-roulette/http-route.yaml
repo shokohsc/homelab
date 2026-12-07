@@ -1,0 +1,23 @@
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: movie-roulette
+  annotations:
+    dashboard.${domain}/name: movie-roulette
+    dashboard.${domain}/url: https://movie-roulette.${domain}
+    dashboard.${domain}/icon: pinwheel
+spec:
+  hostnames:
+  - movie-roulette.${domain}
+  parentRefs:
+  - name: cilium
+    namespace: cilium
+  rules:
+  - backendRefs:
+    - name: movie-roulette
+      port: 80
+    matches:
+    - path:
+        type: PathPrefix
+        value: /
