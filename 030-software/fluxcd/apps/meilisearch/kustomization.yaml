@@ -7,3 +7,4 @@ resources:
   - service.yaml
   - pvc.yaml
   - cilium-network-policy.yaml
+  - http-route.yaml

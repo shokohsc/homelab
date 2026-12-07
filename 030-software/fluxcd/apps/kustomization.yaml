@@ -58,6 +58,7 @@ resources:
   - maddy
   - matrix
   - meilisearch
+  - meilisearch-ui
   - metrics-server
   - miniflux
   - mitmproxy

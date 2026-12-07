@@ -1,0 +1,19 @@
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: meilisearch
+spec:
+  hostnames:
+  - meilisearch.${domain}
+  parentRefs:
+  - name: cilium
+    namespace: cilium
+  rules:
+  - backendRefs:
+    - name: meilisearch
+      port: 80
+    matches:
+    - path:
+        type: PathPrefix
+        value: /
