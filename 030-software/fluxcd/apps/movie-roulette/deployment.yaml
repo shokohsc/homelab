@@ -96,6 +96,8 @@ spec:
               path: /
               port: http
           volumeMounts:
+            - name: temp
+              mountPath: /tmp
             - name: data
               mountPath: /app/data
           resources:
@@ -104,6 +106,8 @@ spec:
             limits:
               memory: 64Mi
       volumes:
+        - name: temp
+          emptyDir: {}
         - name: data
           persistentVolumeClaim:
             claimName: data
