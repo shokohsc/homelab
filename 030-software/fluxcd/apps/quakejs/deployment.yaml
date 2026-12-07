@@ -14,7 +14,6 @@ spec:
     metadata:
       labels:
         app: quakejs
-        policy.gatekeeper.sh/ignore-psp-volume-types: "true"
     spec:
       automountServiceAccountToken: false
       securityContext:
@@ -42,9 +41,7 @@ spec:
               app: quakejs
       containers:
         - name: quakejs
-          image: busybox:1.38
-          args: ["busybox", "httpd", "-f", "-v", "-p", "8080"]
-          workingDir: /assets
+          image: ghcr.io/jackbrenn/quakejs-rootless:3.0.1
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
@@ -55,6 +52,9 @@ spec:
           ports:
             - name: http
               containerPort: 8080
+              protocol: TCP
+            - name: ws
+              containerPort: 27960
               protocol: TCP
           startupProbe:
             tcpSocket:
@@ -71,14 +71,3 @@ spec:
               cpu: 100m
             limits:
               memory: 64Mi
-          volumeMounts:
-            - name: assets
-              mountPath: /assets
-              subPath: srv/www
-      volumes:
-        - name: assets
-          image:
-            reference: ghcr.io/jackbrenn/quakejs-rootless:3.0.1
-        - name: config
-          secret:
-            secretName: config
