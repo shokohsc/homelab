@@ -16,6 +16,12 @@ spec:
   rules:
   - backendRefs:
     - name: quakejs
+      port: 27960
+    matches:
+    - path:
+        type: PathPrefix
+        value: /ws
+    - name: quakejs
       port: 80
     matches:
     - path:
