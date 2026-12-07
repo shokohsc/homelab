@@ -1,11 +1,11 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-  # - main
+  - main
   - homelab
   # - kubeshark
-  - talos-proxmox-autoscaler
+  # - talos-proxmox-autoscaler
   # - nostr-gateway
-  - whsah
-  - container-factory
-  - gosync
+  # - whsah
+  # - container-factory
+  # - gosync
