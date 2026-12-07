@@ -39,7 +39,9 @@ spec:
               app: meilisearch-ui
       containers:
         - name: meilisearch-ui
-          image: eyeix/meilisearch-ui:v0.15.3
+          image: busybox:1.38
+          args: ["busybox", "httpd", "-f", "-v", "-p", "8080"]
+          workingDir: /assets
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
@@ -49,15 +51,8 @@ spec:
                 - ALL
           ports:
             - name: http
-              containerPort: 24900
+              containerPort: 8080
               protocol: TCP
-          env:
-            - name: SINGLETON_MODE
-              value: "true"
-            - name: SINGLETON_HOST
-              value: https://meilisearch.${domain}
-            - name: SINGLETON_API_KEY
-              value: "qmYF/hseka0kMHX6uDSZIgUlyA9FHzpYMQZkC3p31eFgtyuX"
           startupProbe:
             tcpSocket:
               port: http
@@ -74,9 +69,10 @@ spec:
             requests:
               cpu: 100m
           volumeMounts:
-            - name: temp
-              mountPath: /tmp
+            - name: assets
+              mountPath: /assets
+              subPath: usr/share/nginx/html
       volumes:
-        - name: temp
-          emptyDir:
-            medium: Memory
+        - name: assets
+          image:
+            reference: eyeix/meilisearch-ui:v0.15.3-lite
