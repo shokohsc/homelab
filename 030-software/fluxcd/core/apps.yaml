@@ -11,7 +11,7 @@ spec:
     kind: GitRepository
     name: flux-system
   path: ./030-software/fluxcd/apps
-  wait: true
+  wait: false
   prune: true
   postBuild:
     substitute:

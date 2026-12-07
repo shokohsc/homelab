@@ -10,6 +10,9 @@ spec:
   share:
     allowedIPs:
       - 10.244.0.0/16
+  persistence:
+    workspace:
+      size: 5Gi
   extraPorts:
     - name: vscode
       port: 8080
