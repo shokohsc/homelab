@@ -21,6 +21,7 @@ spec:
     - path:
         type: PathPrefix
         value: /ws
+  - backendRefs:
     - name: quakejs
       port: 80
     matches:
