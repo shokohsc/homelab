@@ -1,3 +1,13 @@
+## 2026-12-07
+
+- learned-rules: file capabilities and no_new_privs are mutually exclusive.
+  - What: quakejs runs as UID 1000 and binds :80 through a file capability in the image, so `allowPrivilegeEscalation: false` (no_new_privs) would silently drop the capability; the pod keeps it enabled with a gatekeeper ignore.
+  - Why: adding `NET_BIND_SERVICE` to the bounding set is not enough when no_new_privs blocks file-capability elevation.
+  - Benefit: non-root images that bind low ports get a working security context instead of a crash-looping Apache.
+- learned-rules: entrypoint write paths decide whether readOnlyRootFilesystem is viable.
+  - What: quakejs rewrites `/var/www/html` and `/quakejs/base` on every start, so the root filesystem stays writable with an explicit gatekeeper ignore rather than mounting emptyDirs over seeded content.
+  - Benefit: app additions account for startup mutations of bundled files before forcing a read-only root.
+
 ## 2026-10-15
 
 ## 2026-10-13
