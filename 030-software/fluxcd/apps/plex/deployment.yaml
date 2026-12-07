@@ -50,7 +50,7 @@ spec:
           image: plexinc/pms-docker:latest@sha256:78be67b5a53da4ca21c9c78614486b9e54a39715f2c4eb558b451c7ff49e02ff
           env:
             - name: ADVERTISE_IP
-              value: "http://${vip}:32400,https://plex.${domain}"
+              value: "http://${vip}:32400,https://plex.${domain},http://plex.plex.svc.cluster.local:32400"
             - name: ALLOWED_NETWORKS
               value: "${cidr},${kubeServicesCidr},10.244.0.0/16,10.42.10.0/24"
             - name: PGID

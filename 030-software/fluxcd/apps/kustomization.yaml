@@ -63,6 +63,7 @@ resources:
   - mitmproxy
   # - mongoku
   - motrix
+  - movie-roulette
   - nats
   - neko
   - nfs-downloads
@@ -81,6 +82,7 @@ resources:
   # - postal
   - prowlarr
   - proxmox
+  - quakejs
   - radarr
   - radio
   - rathole
