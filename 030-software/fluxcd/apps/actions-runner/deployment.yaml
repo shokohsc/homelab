@@ -79,14 +79,15 @@ spec:
           env:
             - name: HOME
               value: /runner
-            # llm-tagger.js in shokohsc/bookmarks reads these and calls
-            # <OLLAMA_BASE_URL>/api/chat. llama.cpp exposes an Ollama-compatible
-            # API on the in-cluster Service, so no external route is needed.
-            - name: OLLAMA_BASE_URL
+            # llm-tagger.js in shokohsc/bookmarks posts to
+            # <LLM_BASE_URL>/v1/chat/completions (OpenAI-compatible). llama.cpp
+            # serves that API in-cluster, so no external route is needed.
+            - name: LLM_BASE_URL
               value: http://llamacpp.llamacpp.svc.cluster.local
-            - name: OLLAMA_MODEL
-              # value: Gemma-4-E4B-Uncensored-HauhauCS-Aggressive-Q8_K_P
-              value: Qwen3.8-27B-Q4_K_M
+            - name: LLM_MODEL
+              # Must match a llama.cpp preset name from apps/llamacpp/config.ini,
+              # not the GGUF filename.
+              value: Qwen3.8-27B
           resources:
             requests:
               cpu: 100m

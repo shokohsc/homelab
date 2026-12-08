@@ -13,12 +13,18 @@ fi
 
 # Registration tokens expire after one hour, so fetch a fresh one on every
 # start (also covers pod restarts re-registering with --replace).
-token="$(curl -fsS -X POST \
+# Managing self-hosted runners requires Administration:write on a fine-grained
+# PAT (or the `repo` scope on a classic PAT); Actions:write is not enough.
+if ! token="$(curl -fsS -X POST \
   -H 'Accept: application/vnd.github+json' \
   -H "Authorization: Bearer $GITHUB_PAT" \
   -H 'X-GitHub-Api-Version: 2022-11-28' \
   "https://api.github.com/repos/$repo/actions/runners/registration-token" \
-  | jq -r '.token')"
+  | jq -r '.token')"; then
+  echo "Could not obtain a runner registration token for $repo." >&2
+  echo "Ensure GITHUB_PAT has Administration:write (fine-grained) or repo scope (classic)." >&2
+  exit 1
+fi
 
 if [[ -z "$token" || "$token" == "null" ]]; then
   echo "Could not obtain a runner registration token for $repo" >&2
