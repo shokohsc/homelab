@@ -21,4 +21,5 @@
 - Copy-pasted workload blocks (affinity, topology spread) often keep the source app's labels; verify every selector matches the workload's own pods.
 - Features that default on only for the default AI provider silently disable when a self-hosted provider is set; explicitly set the enable flag and the model's dimensions.
 - A non-root image that binds port 80 through a file capability needs allowPrivilegeEscalation: true; no_new_privs discards file capabilities.
-- Images whose entrypoint rewrites bundled files cannot use readOnlyRootFilesystem; keep the root writable and add the matching gatekeeper ignore label.
+- Images whose entrypoint rewrites bundled files cannot use readOnlyRootFilesystem as-is; if you can't rebuild, keep the root writable with a gatekeeper ignore, otherwise replace the root init with a non-root supervisor that writes only to volumes and /tmp.
+- Fetch origin and branch from origin/main before adding an app; the checkout can lag and the app may already be merged, so extend the existing manifests instead of opening a duplicate.
