@@ -42,7 +42,7 @@ resources:
   - job-navigator
   - jsoncrack
   - llamacpp
-  - lidarr-on-steroids
+  # - lidarr-on-steroids
   - loki
   # - lychee
   - http-echo
@@ -65,7 +65,7 @@ resources:
   - mitmproxy
   # - mongoku
   - motrix
-  # - movie-roulette
+  - movie-roulette
   - nats
   - neko
   - nfs-downloads
