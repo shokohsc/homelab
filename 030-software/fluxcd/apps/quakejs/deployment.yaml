@@ -1,0 +1,102 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: quakejs
+  labels:
+    stateful: "true"
+spec:
+  revisionHistoryLimit: 0
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: quakejs
+  template:
+    metadata:
+      labels:
+        app: quakejs
+        # Runs unprivileged but keeps the image's writable root filesystem: the
+        # entrypoint rewrites /var/www/html and /quakejs/base on every start.
+        policy.gatekeeper.sh/ignore-psp-readonlyrootfilesystem: "true"
+        # Apache binds port 80 through a file capability on /usr/sbin/apache2.
+        # no_new_privs (allowPrivilegeEscalation: false) would discard it.
+        policy.gatekeeper.sh/ignore-psp-allow-privilege-escalation-container: "true"
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                topologyKey: kubernetes.io/hostname
+                labelSelector:
+                  matchLabels:
+                    app: quakejs
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: quakejs
+      containers:
+        - name: quakejs
+          image: treyyoder/quakejs:fa26e7e5205c1e7375765bb4540464d7c381e313@sha256:628b79fe221da34a90408b7afd74d7a4c133c23e56e023e9bb5fd8a7fceb5f53
+          securityContext:
+            allowPrivilegeEscalation: true
+            readOnlyRootFilesystem: false
+            runAsNonRoot: true
+            capabilities:
+              drop:
+                - ALL
+              add:
+                - NET_BIND_SERVICE
+          env:
+            - name: TZ
+              value: ${timezone}
+            - name: TRUSTED_PROXIES
+              value: "${kubePodsCidr},${kubeServicesCidr}"
+          ports:
+            - name: http
+              containerPort: 80
+              protocol: TCP
+          startupProbe:
+            tcpSocket:
+              port: http
+          livenessProbe:
+            tcpSocket:
+              port: http
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+          resources:
+            requests:
+              cpu: 100m
+              memory: 512Mi
+            limits:
+              memory: 2048Mi
+          volumeMounts:
+            - name: assets
+              mountPath: /var/www/html/assets
+            - name: state
+              mountPath: /var/lib/quakejs
+            - name: temp
+              mountPath: /tmp
+      volumes:
+        - name: assets
+          persistentVolumeClaim:
+            claimName: assets
+        - name: state
+          persistentVolumeClaim:
+            claimName: state
+        - name: temp
+          emptyDir: {}
