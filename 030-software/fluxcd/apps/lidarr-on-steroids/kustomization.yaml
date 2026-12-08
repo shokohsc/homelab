@@ -9,3 +9,8 @@ resources:
   - http-route.yaml
   - secret.yaml
   - pvc.yaml
+configMapGenerator:
+  - name: config
+    env: ./config/lidarr.env
+generatorOptions:
+  disableNameSuffixHash: true
