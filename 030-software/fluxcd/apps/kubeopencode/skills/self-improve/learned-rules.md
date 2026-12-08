@@ -27,3 +27,5 @@
 - Registering a self-hosted runner needs a PAT with Administration:write (fine-grained) or repo scope; Actions:write returns 403.
 - Self-hosted runner pods must copy image runner files into the writable mounted workdir and run config/run from that same path.
 - Seed a non-root writable mount with a plain recursive copy; `cp -a` fails when it preserves ownership or times on a directory the pod user does not own.
+- Images whose entrypoint rewrites bundled files cannot use readOnlyRootFilesystem as-is; if you can't rebuild, keep the root writable with a gatekeeper ignore, otherwise replace the root init with a non-root supervisor that writes only to volumes and /tmp.
+- Fetch origin and branch from origin/main before adding an app; the checkout can lag and the app may already be merged, so extend the existing manifests instead of opening a duplicate.
