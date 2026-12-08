@@ -3,8 +3,9 @@ kind: Kustomization
 namespace: lidarr-on-steroids
 resources:
   - namespace.yaml
+  - cilium-network-policy.yaml
   - deployment.yaml
-  - poddisruptionbudget.yaml
   - service.yaml
   - http-route.yaml
+  - secret.yaml
   - pvc.yaml

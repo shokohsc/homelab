@@ -3,6 +3,9 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: lidarr-on-steroids
+  annotations:
+    secret.reloader.stakater.com/reload: lidarr
+    configmap.reloader.stakater.com/reload: config
   labels:
     stateful: "true"
 spec:
@@ -16,7 +19,9 @@ spec:
     metadata:
       labels:
         app: lidarr-on-steroids
-        policy.gatekeeper.sh/ignore: "true"
+        policy.gatekeeper.sh/ignore-psp-readonlyrootfilesystem: "true"
+        policy.gatekeeper.sh/ignore-psp-pods-allowed-user-ranges: "true"
+        policy.gatekeeper.sh/ignore-psp-capabilities-baseline: "true"
     spec:
       automountServiceAccountToken: false
       securityContext:
@@ -42,13 +47,19 @@ spec:
         - name: lidarr-on-steroids
           image: youegraillot/lidarr-on-steroids:latest@sha256:af8dd8f62ef3a0ad4cd103674ec1a8819badf7fc4bdbfdf8ac271fd00b037c0f
           imagePullPolicy: Always
-          # securityContext:
-          #   allowPrivilegeEscalation: false
-          #   readOnlyRootFilesystem: true
-          #   runAsNonRoot: true
-          #   capabilities:
-          #     drop:
-          #       - ALL
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false
+            runAsNonRoot: false
+            capabilities:
+              add:
+                - CHOWN
+                - DAC_OVERRIDE
+                - FOWNER
+                - SETGID
+                - SETUID
+              drop:
+                - ALL
           env:
             - name: PUID
               value: "1000"
@@ -58,8 +69,23 @@ spec:
               value: ${timezone}
             - name: AUTOCONFIG
               value: "true"
+            - name: LIDARR__AUTH__APIKEY
+              valueFrom:
+                secretKeyRef:
+                  key: api-key
+                  name: lidarr
+            - name: LIDARR__POSTGRES__USER
+              valueFrom:
+                secretKeyRef:
+                  key: database-user
+                  name: lidarr
+            - name: LIDARR__POSTGRES__PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  key: database-password
+                  name: lidarr
           ports:
-            - name: http
+            - name: lidarr
               containerPort: 8686
               protocol: TCP
             - name: deemix
@@ -67,14 +93,14 @@ spec:
               protocol: TCP
           startupProbe:
             tcpSocket:
-              port: http
+              port: lidarr
           livenessProbe:
             tcpSocket:
-              port: http
+              port: lidarr
           readinessProbe:
             httpGet:
               path: /ping
-              port: http
+              port: lidarr
           resources:
             requests:
               cpu: 100m
