@@ -55,6 +55,7 @@ resources:
   - kube-system
   - kubernetes-event-exporter
   - kubeopencode
+  - lidarr-on-steroids
   - maddy
   - matrix
   - meilisearch

@@ -1,0 +1,11 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: lidarr-on-steroids
+resources:
+  - cilium-network-policy.yaml
+  - namespace.yaml
+  - deployment.yaml
+  - poddisruptionbudget.yaml
+  - service.yaml
+  - http-route.yaml
+  - pvc.yaml
