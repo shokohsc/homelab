@@ -63,7 +63,7 @@ spec:
             - name: AUTH_PASSKEY_ENABLED
               value: "FALSE"
             - name: PLEX_URL
-              value: https://plex.${domain}
+              value: http://plex.plex.svc.cluster.local:32400
             - name: PLEX_MOVIE_LIBRARIES
               value: "Movies"
             - name: FLASK_SECRET
