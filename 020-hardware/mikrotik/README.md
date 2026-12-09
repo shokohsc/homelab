@@ -14,15 +14,15 @@ This Terraform configuration manages a MikroTik CRS328-24P-4S+RM switch with VLA
 
 Two upstreams are treated as a single logical gateway with automatic failover (see `wan.tf`):
 
-| WAN | Interface | Handoff | Gateway | Role |
-|-----|-----------|---------|---------|------|
-| Fiber | ether2 | DHCP (ONT) | `192.168.0.1`, static default at distance 1 | Primary |
-| Mobile | ether1 | DHCP (OPPO CPE) `192.168.1.100/24` | `192.168.1.1`, static default at distance 2 | Failover |
+| WAN | Interface | Handoff | Gateway | Monitor | Role |
+|-----|-----------|---------|---------|---------|------|
+| Fiber | ether2 | DHCP (ONT) | `192.168.0.1` | `208.67.222.222` (OpenDNS) | Primary (distance 1) |
+| Mobile | ether1 | DHCP (OPPO CPE) `192.168.1.100/24` | `192.168.1.1` | `208.67.220.220` (OpenDNS) | Failover (distance 2) |
 
-Failover works by distance: two static default routes are declared explicitly (`/ip route`, fiber distance 1, mobile distance 2), each with `check-gateway=ping` so a gateway that stops answering pings marks its route inactive and the other one takes over. The fiber default is static rather than DHCP-installed because a DHCP-installed default silently disappears when the ISP omits option 3 (or the lease was already bound when Terraform applied), leaving all traffic on the mobile WAN. Both WAN DHCP clients are managed in `wan.tf` with `add_default_route = "no"`: a distance-1 DHCP-installed default on either WAN would ECMP against the static defaults and split traffic onto the wrong uplink. Each WAN has its own masquerade rule in `firewall.tf` (`NAT Fiber ISP` on ether2, `NAT Mobile ISP` on ether1), so traffic is NAT'd out of whichever interface carries it.
+Failover uses recursive routing with `check-gateway=ping` (per the PerLod dual-WAN failover pattern): each WAN has a `/32` host route pinned to its gateway (`scope=10`), and the default route points at that monitor host (`target-scope=11`) instead of the gateway directly. This verifies real internet reachability beyond the ISP gateway, so a modem that stays pingable during an outage still triggers failover. The fiber default is static rather than DHCP-installed because a DHCP-installed default silently disappears when the ISP omits option 3 (or the lease was already bound when Terraform applied), leaving all traffic on the mobile WAN. Both WAN DHCP clients are managed in `wan.tf` with `add_default_route = "no"`: a distance-1 DHCP-installed default on either WAN would ECMP against the static defaults and split traffic onto the wrong uplink. Each WAN has its own masquerade rule in `firewall.tf` (`NAT Fiber ISP` on ether2, `NAT Mobile ISP` on ether1), so traffic is NAT'd out of whichever interface carries it.
 
 Notes:
-- The static fiber gateway `192.168.0.1` is fixed in `wan.tf`; if the ONT hands out a different gateway, update it there.
+- The static gateway IPs and monitor hosts are fixed in `wan.tf`; if the ONT hands out a different gateway, update it there.
 - Assumption: the fiber ISP hands off plain DHCP on `192.168.0.0/24`. PPPoE or different subnets need a small adaptation in `wan.tf`.
 
 ### Management Access
