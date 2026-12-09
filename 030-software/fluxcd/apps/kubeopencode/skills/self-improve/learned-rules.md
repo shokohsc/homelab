@@ -22,3 +22,6 @@
 - Features that default on only for the default AI provider silently disable when a self-hosted provider is set; explicitly set the enable flag and the model's dimensions.
 - A non-root image that binds port 80 through a file capability needs allowPrivilegeEscalation: true; no_new_privs discards file capabilities.
 - Images whose entrypoint rewrites bundled files cannot use readOnlyRootFilesystem; keep the root writable and add the matching gatekeeper ignore label.
+- llama.cpp serves the OpenAI-compatible /v1/chat/completions API (not Ollama's /api/chat) and identifies models by preset name, not GGUF filename.
+- Package static files as an OCI image without a daemon via `crane append --oci-empty-base` then `crane mutate --set-platform` (an empty base has blank os/arch).
+- Registering a self-hosted runner needs a PAT with Administration:write (fine-grained) or repo scope; Actions:write returns 403.
