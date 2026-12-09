@@ -7,7 +7,6 @@ resources:
   - poddisruptionbudget.yaml
   - service.yaml
   - http-route.yaml
-  - pvc.yaml
   - secret.yaml
   - cilium-network-policy.yaml
 configMapGenerator:

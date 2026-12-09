@@ -6,7 +6,6 @@ metadata:
   annotations:
     configmap.reloader.stakater.com/reload: "config"
   labels:
-    stateful: "true"
     nfs-genji: "true"
 spec:
   strategy:
@@ -129,8 +128,6 @@ spec:
           volumeMounts:
             - name: models
               mountPath: /models
-            - name: genji
-              mountPath: /mnt/genji
             - name: tmp
               mountPath: /tmp
             - name: config
@@ -138,9 +135,6 @@ spec:
               subPath: config.ini
       volumes:
         - name: models
-          persistentVolumeClaim:
-            claimName: models
-        - name: genji
           nfs:
             server: genji.${domain}
             path: /ggufs
