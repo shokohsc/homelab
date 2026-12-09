@@ -1,21 +1,27 @@
 # Self-hosted GitHub Actions runner (`actions-runner`)
 
-Serves the `build-llm` job in [`shokohsc/bookmarks` `.github/workflows/build.yml`](https://github.com/shokohsc/bookmarks/blob/main/.github/workflows/build.yml), which uses `runs-on: [self-hosted, linux]`.
+Serves the self-hosted jobs in [`shokohsc/bookmarks`](https://github.com/shokohsc/bookmarks) that use `runs-on: [self-hosted, linux]`:
+
+- `build-llm` in `.github/workflows/build.yml` — LLM-tagged GitHub Pages build.
+- `build-and-push` in `.github/workflows/docker.yml` — builds the site, packages it as a `scratch` OCI image with `crane`, and pushes it to GHCR.
+
+Both need the in-cluster llama.cpp service for tag generation.
 
 ## How it works
 
 - The official runner image is used. An init container copies the runner binaries into a writable `emptyDir`, fetches a **fresh registration token** from the GitHub API using a PAT, and configures the runner (`--replace`, so pod restarts re-register cleanly).
 - The PAT is only present in the init container; the long-running runner process (and therefore Actions job steps) never inherits it.
 - The main container runs the runner with:
-  - `OLLAMA_BASE_URL=http://llamacpp.llamacpp.svc.cluster.local`
-  - `OLLAMA_MODEL=Gemma-4-E4B-Uncensored-HauhauCS-Aggressive-Q8_K_P`
+  - `LLM_BASE_URL=http://llamacpp.llamacpp.svc.cluster.local`
+  - `LLM_MODEL=Qwen3.8-27B`
 
-  `llm-tagger.js` in the bookmarks repo posts to `${OLLAMA_BASE_URL}/api/chat` when `LLM_TAGGING: true` is set by the workflow. llama.cpp's Ollama-compatible API is reached over in-cluster DNS — no external route or public exposure needed. Adjust `OLLAMA_MODEL` to match an alias/preset served by the `llamacpp` app (see `apps/llamacpp/config/config.ini` and its `--alias` argument).
-- Default runner labels `self-hosted`, `linux`, `x64` are added automatically by GitHub and are what the workflow matches. Add custom labels by setting `RUNNER_LABELS` in `deployment.yaml`.
+  `llm-tagger.js` in the bookmarks repo posts to `${LLM_BASE_URL}/v1/chat/completions` (OpenAI-compatible) when `LLM_TAGGING: true` is set by the workflow. llama.cpp serves that API over in-cluster DNS — no external route or public exposure needed. `LLM_MODEL` must be a llama.cpp **preset name** from `apps/llamacpp/config/config.ini` (e.g. `Qwen3.8-27B`), not the GGUF filename.
+- The image build needs no Docker daemon: the workflow downloads a pinned `crane` binary and pushes the static site directly to GHCR, which keeps the job compatible with the pod's read-only root filesystem and non-root security context.
+- Default runner labels `self-hosted`, `linux`, `x64` are added automatically by GitHub and are what the workflows match. Add custom labels by setting `RUNNER_LABELS` in `deployment.yaml`.
 
 ## One-time setup
 
-1. Create a PAT with **Actions: write** on `shokohsc/bookmarks` (classic PATs need `repo`).
+1. Create a PAT with **Administration: Read and write** on `shokohsc/bookmarks` (fine-grained), or use a classic PAT with the `repo` scope. `Actions: write` is not sufficient — the runner registration-token API requires administration access.
 2. Replace `CHANGE_ME` in `secret.yaml` with the PAT, then encrypt it:
 
    ```bash
@@ -28,5 +34,5 @@ Serves the `build-llm` job in [`shokohsc/bookmarks` `.github/workflows/build.yml
 ## Notes
 
 - Registration tokens expire after one hour; the init container requests a new one on every pod start, so no manual re-registration is needed.
-- The runner has no Kubernetes ServiceAccount token (`automountServiceAccountToken: false`) and is limited by `cilium-network-policy.yaml` to DNS, the `llamacpp` Service (port 80), and external traffic.
-- GitHub warns about self-hosted runners on public repos. This workflow only triggers on pushes to `main` and manual dispatch (no `pull_request` trigger), so untrusted fork PRs cannot schedule jobs on it. Keep it that way.
+- The runner has no Kubernetes ServiceAccount token (`automountServiceAccountToken: false`) and is limited by `cilium-network-policy.yaml` to DNS, the `llamacpp` Service (port 80), and external traffic (GitHub, npm, GHCR, crane download).
+- GitHub warns about self-hosted runners on public repos. The bookmarks workflows only run untrusted code (`pull_request`) on `ubuntu-latest`; the self-hosted jobs trigger only on pushes to `main` and manual dispatch. Keep it that way.

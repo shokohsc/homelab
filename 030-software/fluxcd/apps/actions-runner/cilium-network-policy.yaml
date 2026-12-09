@@ -19,7 +19,7 @@ spec:
           rules:
             dns:
               - matchPattern: "*"
-    # Inference traffic: llama.cpp Ollama-compatible API in the same cluster.
+    # Inference traffic: llama.cpp OpenAI-compatible API in the same cluster.
     - toEndpoints:
         - matchLabels:
             io.kubernetes.pod.namespace: llamacpp
