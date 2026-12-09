@@ -1,3 +1,18 @@
+## 2026-12-09
+
+- learned-rules: point local-inference clients at the API the server actually implements.
+  - What: the bookmarks tagger called Ollama's `/api/chat`, which llama.cpp answers with 404, and used the GGUF filename as the model id instead of the preset name.
+  - Why: "Ollama-compatible" was assumed from an OpenAI-compatible server; every request silently fell back to basic tagging.
+  - Benefit: local llama.cpp servers are used for real, and the model-id format is documented up front.
+- learned-rules: publish static files as an OCI image without a container daemon.
+  - What: the in-cluster runner has no Docker and a read-only root, so the image is built with `crane append --oci-empty-base` plus `crane mutate --set-platform`.
+  - Why: an empty crane base leaves `os`/`architecture` blank, which breaks image-volume/containerd usage.
+  - Benefit: static-site images can be produced from an unprivileged runner pod without DinD or Kaniko.
+- learned-rules: runner registration tokens need repository administration permission.
+  - What: the actions-runner init container got `curl: (22) ... 403` because the PAT only had Actions:write.
+  - Why: `POST /repos/{owner}/{repo}/actions/runners/registration-token` requires Administration:write, not Actions:write.
+  - Benefit: new runners register on first start instead of crash-looping on a documentation-only permissions mistake.
+
 ## 2026-12-07
 
 - learned-rules: file capabilities and no_new_privs are mutually exclusive.
