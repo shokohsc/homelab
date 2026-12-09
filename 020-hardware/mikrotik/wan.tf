@@ -1,6 +1,8 @@
 ###########################################################
 ##  WAN - Dual Internet (fiber primary, mobile failover) ##
 ##  Static defaults: fiber distance 1, mobile distance 2. ##
+##  Recursive routes probe internet reachability, not     ##
+##  just the ISP gateway (see PerLod dual-WAN guide).     ##
 ###########################################################
 
 # Fiber WAN: DHCP client on ether2 (ONT) for addressing only. The default
@@ -31,22 +33,40 @@ resource "routeros_ip_dhcp_client" "mobile" {
   comment           = "WAN-Mobile"
 }
 
-# Primary default: wins on distance while the fiber gateway answers pings;
-# when it stops answering, the mobile default takes over.
+# Pin each monitor host to its WAN gateway so the probe only succeeds when
+# that uplink can reach the internet (not just the local gateway).
+resource "routeros_ip_route" "fiber_monitor" {
+  dst_address = "208.67.222.222/32"
+  gateway     = "192.168.0.1"
+  scope       = 10
+  comment     = "Monitor via Fiber"
+}
+
+resource "routeros_ip_route" "mobile_monitor" {
+  dst_address = "208.67.220.220/32"
+  gateway     = "192.168.1.1"
+  scope       = 10
+  comment     = "Monitor via Mobile"
+}
+
+# Primary default: wins on distance while the monitor is reachable through
+# the fiber gateway; when pings fail, the mobile default takes over.
 resource "routeros_ip_route" "fiber_default" {
   dst_address   = "0.0.0.0/0"
-  gateway       = "192.168.0.1"
+  gateway       = "208.67.222.222"
   distance      = 1
   check_gateway = "ping"
+  target_scope  = 11
   comment       = "Fiber ISP"
 }
 
 # Failover default: distance 2, so it only carries traffic while the fiber
-# gateway is unreachable.
+# monitor is unreachable.
 resource "routeros_ip_route" "mobile_default" {
   dst_address   = "0.0.0.0/0"
-  gateway       = "192.168.1.1"
+  gateway       = "208.67.220.220"
   distance      = 2
   check_gateway = "ping"
+  target_scope  = 11
   comment       = "Mobile ISP"
 }
