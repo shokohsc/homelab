@@ -43,4 +43,4 @@ if [[ -n "${RUNNER_LABELS:-}" ]]; then
   args+=( --labels "$RUNNER_LABELS" )
 fi
 
-/runner/config.sh "${args[@]}"
+/home/runner/config.sh "${args[@]}"
