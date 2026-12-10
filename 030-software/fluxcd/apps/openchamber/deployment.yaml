@@ -43,7 +43,7 @@ spec:
               app: openchamber
       containers:
         - name: openchamber
-          image: ghcr.io/openchamber/openchamber:2.9.0
+          image: ghcr.io/openchamber/openchamber:2.9.1
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
