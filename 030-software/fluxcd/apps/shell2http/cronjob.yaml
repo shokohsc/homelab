@@ -4,7 +4,7 @@ kind: CronJob
 metadata:
   name: webhook-trigger
 spec:
-  schedule: "*/15 * * * *"
+  schedule: "*/5 * * * *"
   successfulJobsHistoryLimit: 0
   failedJobsHistoryLimit: 1
   concurrencyPolicy: Forbid
