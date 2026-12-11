@@ -218,15 +218,15 @@ filtering:
 fqdnOnly:
   enable: false
 
-caching:
-  minTime: 2s
-  maxTime: 10s
-  maxItemsCount: 50
-  prefetching: true
-  cacheTimeNegative: 30s
-  exclude:
-    - /.*${domain}$/
-    - /.*${publicDomain}$/
+# caching:
+#   minTime: 2s
+#   maxTime: 10s
+#   maxItemsCount: 50
+#   prefetching: true
+#   cacheTimeNegative: 30s
+#   exclude:
+#     - /.*${domain}$/
+#     - /.*${publicDomain}$/
 
 queryLog:
   type: postgresql
