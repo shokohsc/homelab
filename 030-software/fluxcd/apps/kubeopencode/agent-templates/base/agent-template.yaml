@@ -34,7 +34,7 @@ spec:
     - name: ssh-key
       secretRef:
         name: ssh-keys
-        key: id_rsa
+        key: id-rsa
       mountPath: /home/agent/.ssh/id_rsa
       fileMode: 0400
 
