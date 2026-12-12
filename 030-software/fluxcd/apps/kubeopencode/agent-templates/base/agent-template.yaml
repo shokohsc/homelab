@@ -169,7 +169,7 @@ spec:
       requests:
         cpu: 1000m
       limits:
-        memory: 6Gi
+        memory: 8Gi
     securityContext:
       allowPrivilegeEscalation: false
       readOnlyRootFilesystem: true
