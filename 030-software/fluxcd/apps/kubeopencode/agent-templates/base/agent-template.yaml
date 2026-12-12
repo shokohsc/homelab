@@ -158,6 +158,7 @@ spec:
       policy.gatekeeper.sh/ignore-psp-readonlyrootfilesystem: "true"
       policy.gatekeeper.sh/ignore-psp-pods-allowed-user-ranges: "true"
       policy.gatekeeper.sh/ignore-container-must-have-limits: "true"
+      policy.gatekeeper.sh/ignore-container-must-have-limits: "true"
     podSecurityContext:
       runAsNonRoot: true
       runAsUser: 1000
@@ -165,6 +166,11 @@ spec:
       fsGroup: 1000
       seccompProfile:
         type: RuntimeDefault
+    resources:
+      requests:
+        cpu: 1000m
+      limits:
+        memory: 6Gi
     securityContext:
       allowPrivilegeEscalation: false
       readOnlyRootFilesystem: true
