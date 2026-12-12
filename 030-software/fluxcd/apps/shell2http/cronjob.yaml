@@ -5,7 +5,7 @@ metadata:
   name: webhook-trigger
 spec:
   schedule: "*/5 * * * *"
-  successfulJobsHistoryLimit: 1
+  successfulJobsHistoryLimit: 0
   failedJobsHistoryLimit: 1
   concurrencyPolicy: Forbid
   jobTemplate:
