@@ -31,12 +31,12 @@ spec:
         name: credentials
         key: token
       env: GITHUB_TOKEN
-    # - name: ssh-key
-    #   secretRef:
-    #     name: ssh-keys
-    #     key: id-rsa
-    #   mountPath: /home/agent/.ssh/id_rsa
-    #   fileMode: 0400
+    - name: ssh-key
+      secretRef:
+        name: ssh-keys
+        key: id-rsa
+      mountPath: /home/agent/.ssh/id_rsa
+      fileMode: 0400
 
   skills:
     - name: homelab-skills
