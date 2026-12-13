@@ -189,6 +189,18 @@ spec:
           secretKeyRef:
             name: credentials
             key: nvidia-api-key
+      - name: GIT_CONFIG_NOSYSTEM
+        value: "1"
+      - name: GIT_CONFIG_GLOBAL
+        value: /dev/null
+      - name: GIT_AUTHOR_NAME
+        value: shokohsc
+      - name: GIT_AUTHOR_EMAIL
+        value: github@${publicDomain}
+      - name: GIT_COMMITTER_NAME
+        value: shokohsc
+      - name: GIT_COMMITTER_EMAIL
+        value: github@${publicDomain}
     extraVolumes:
       - name: temp
         emptyDir: {}
