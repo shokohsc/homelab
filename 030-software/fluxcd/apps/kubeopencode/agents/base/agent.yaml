@@ -11,6 +11,8 @@ spec:
     allowedIPs:
       - 10.244.0.0/16
   persistence:
+    sessions:
+      size: "2Gi"
     workspace:
       size: 5Gi
   extraPorts:
