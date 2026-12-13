@@ -5,7 +5,7 @@ metadata:
   name: main
   annotations:
     dashboard.${domain}/name: main
-    dashboard.${domain}/url: https://main.${domain}
+    dashboard.${domain}/url: https://main.${domain}/?folder=/workspace
     dashboard.${domain}/icon: microsoft-visual-studio-code
 spec:
   hostnames:
