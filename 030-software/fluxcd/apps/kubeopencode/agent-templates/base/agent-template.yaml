@@ -7,7 +7,7 @@ metadata:
   name: opencode
 spec:
   agentImage: shokohsc/kubeopencode-agent-opencode:v0.1.9@sha256:88f2ba0e98c5b1da7c9a08641b4552eda86851e8ff8dfe4cc4a42273e22c60f1
-  executorImage: shokohsc/kubeopencode-agent-devbox:v0.1.9@sha256:892e74549b5e7bfc8a0e5a6fdf92cb52113a030be6b9eeebdd11f1c7a1a2a649
+  executorImage: shokohsc/kubeopencode-agent-devbox:v0.1.9@sha256:c137bf15f9d44e86d7b05a0c985d3538ee671f3d6fed33e2cdcc265180cc6f58
   attachImage: ghcr.io/kubeopencode/kubeopencode-agent-attach:latest
   workspaceDir: /workspace
   serviceAccountName: kubeopencode-agent

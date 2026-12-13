@@ -18,8 +18,8 @@ spec:
   extraPorts:
     - name: vscode
       port: 8080
-  podSpec:
-    lifecycle:
-      postStart:
-        exec:
-          command: ["/usr/local/bin/start-code-server.sh"]
+  # podSpec:
+  #   lifecycle:
+  #     postStart:
+  #       exec:
+  #         command: ["/usr/local/bin/start-code-server.sh"]
