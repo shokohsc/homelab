@@ -19,12 +19,14 @@ spec:
     metadata:
       labels:
         app: lidarr-on-steroids
-        policy.gatekeeper.sh/ignore-psp-readonlyrootfilesystem: "true"
-        policy.gatekeeper.sh/ignore-psp-pods-allowed-user-ranges: "true"
-        policy.gatekeeper.sh/ignore-psp-capabilities-baseline: "true"
     spec:
       automountServiceAccountToken: false
       securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
         seccompProfile:
           type: RuntimeDefault
       affinity:
@@ -45,21 +47,21 @@ spec:
               app: lidarr-on-steroids
       containers:
         - name: lidarr-on-steroids
-          image: youegraillot/lidarr-on-steroids:latest@sha256:af8dd8f62ef3a0ad4cd103674ec1a8819badf7fc4bdbfdf8ac271fd00b037c0f
+          # Rootless/read-only build of lidarr-on-steroids (latest plugin-enabled
+          # Lidarr + pinned deemix, no root s6 init). See README.md; pin by
+          # digest once the image is published.
+          image: ghcr.io/shokohsc/lidarr-on-steroids:latest
           imagePullPolicy: Always
           securityContext:
             allowPrivilegeEscalation: false
-            readOnlyRootFilesystem: false
-            runAsNonRoot: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
             capabilities:
-              add:
-                - CHOWN
-                - DAC_OVERRIDE
-                - FOWNER
-                - SETGID
-                - SETUID
               drop:
                 - ALL
+          envFrom:
+            - configMapRef:
+                name: config
           env:
             - name: PUID
               value: "1000"
@@ -68,6 +70,8 @@ spec:
             - name: TZ
               value: ${timezone}
             - name: AUTOCONFIG
+              value: "true"
+            - name: CLEAN_DOWNLOADS
               value: "true"
             - name: LIDARR__AUTH__APIKEY
               valueFrom:
@@ -94,9 +98,13 @@ spec:
           startupProbe:
             tcpSocket:
               port: lidarr
+            failureThreshold: 60
+            periodSeconds: 10
           livenessProbe:
             tcpSocket:
               port: lidarr
+            periodSeconds: 15
+            failureThreshold: 6
           readinessProbe:
             httpGet:
               path: /ping
@@ -106,7 +114,7 @@ spec:
               cpu: 100m
               memory: 128Mi
             limits:
-              memory: 4096Mi
+              memory: 1024Mi
           volumeMounts:
             - name: config
               mountPath: /config
