@@ -87,7 +87,7 @@ spec:
             - name: LLM_MODEL
               # Must match a llama.cpp preset name from apps/llamacpp/config.ini,
               # not the GGUF filename.
-              value: Qwen3.8-27B
+              value: Qwen3.6-35B-A3B-131K
           resources:
             requests:
               cpu: 100m
