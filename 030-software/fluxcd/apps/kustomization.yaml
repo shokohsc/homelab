@@ -39,7 +39,7 @@ resources:
   - headlamp
   - intel-gpu-plugin
   - iptvnator
-  - job-navigator
+  # - job-navigator
   - jsoncrack
   - llamacpp
   # - lidarr-on-steroids
