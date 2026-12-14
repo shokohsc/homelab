@@ -59,7 +59,7 @@ spec:
               memory: 512Mi
           volumeMounts:
             - name: runner
-              mountPath: /runner
+              mountPath: /home/runner
             - name: scripts
               mountPath: /scripts
             - name: tmp
@@ -96,7 +96,7 @@ spec:
               memory: 2048Mi
           volumeMounts:
             - name: runner
-              mountPath: /runner
+              mountPath: /home/runner
             - name: tmp
               mountPath: /tmp
       volumes:
