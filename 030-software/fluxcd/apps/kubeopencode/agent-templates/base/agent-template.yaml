@@ -209,6 +209,8 @@ spec:
     extraVolumeMounts:
       - name: temp
         mountPath: /tmp
+      - name: ssh
+        mountPath: /tmp/.ssh
       - name: home
         mountPath: /home/agent
 
