@@ -36,14 +36,14 @@ resource "routeros_ip_dhcp_client" "mobile" {
 # Pin each monitor host to its WAN gateway so the probe only succeeds when
 # that uplink can reach the internet (not just the local gateway).
 resource "routeros_ip_route" "fiber_monitor" {
-  dst_address = "208.67.222.222/32"
+  dst_address = "1.1.1.1/32"
   gateway     = "192.168.0.1"
   scope       = 10
   comment     = "Monitor via Fiber"
 }
 
 resource "routeros_ip_route" "mobile_monitor" {
-  dst_address = "208.67.220.220/32"
+  dst_address = "8.8.8.8/32"
   gateway     = "192.168.1.1"
   scope       = 10
   comment     = "Monitor via Mobile"
@@ -53,7 +53,7 @@ resource "routeros_ip_route" "mobile_monitor" {
 # the fiber gateway; when pings fail, the mobile default takes over.
 resource "routeros_ip_route" "fiber_default" {
   dst_address   = "0.0.0.0/0"
-  gateway       = "208.67.222.222"
+  gateway       = "1.1.1.1"
   distance      = 1
   check_gateway = "ping"
   target_scope  = 11
@@ -64,7 +64,7 @@ resource "routeros_ip_route" "fiber_default" {
 # monitor is unreachable.
 resource "routeros_ip_route" "mobile_default" {
   dst_address   = "0.0.0.0/0"
-  gateway       = "208.67.220.220"
+  gateway       = "8.8.8.8"
   distance      = 2
   check_gateway = "ping"
   target_scope  = 11
