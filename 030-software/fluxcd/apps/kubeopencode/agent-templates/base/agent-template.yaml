@@ -204,6 +204,8 @@ spec:
     extraVolumes:
       - name: temp
         emptyDir: {}
+      - name: ssh
+        emptyDir: {}
       - name: home
         emptyDir: {}
     extraVolumeMounts:
