@@ -45,7 +45,7 @@ spec:
             - name: RUNNER_NAME
               value: bookmarks-llm
             - name: HOME
-              value: /runner
+              value: /home/runner
             - name: GITHUB_PAT
               valueFrom:
                 secretKeyRef:
