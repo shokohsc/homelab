@@ -35,7 +35,7 @@ args=(
   --url "https://github.com/$repo"
   --token "$token"
   --name "$RUNNER_NAME"
-  --work /runner/_work
+  --work /home/runner/_work
   --unattended
   --replace
 )
