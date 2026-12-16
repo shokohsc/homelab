@@ -24,10 +24,6 @@ spec:
         - matchLabels:
             io.kubernetes.pod.namespace: llamacpp
             app: llamacpp
-      toPorts:
-        - ports:
-            - port: "80"
-              protocol: TCP
     # GitHub (registration + job traffic), npm registry, action downloads, etc.
     - toEntities:
         - world
