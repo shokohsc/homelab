@@ -9,13 +9,13 @@ Both need the in-cluster llama.cpp service for tag generation.
 
 ## How it works
 
-- The official runner image is used. An init container copies the runner binaries into a writable `emptyDir`, fetches a **fresh registration token** from the GitHub API using a PAT, and configures the runner (`--replace`, so pod restarts re-register cleanly).
+- The official runner image is used. An init container copies the runner binaries into a writable `emptyDir` mounted at `/runner`, fetches a **fresh registration token** from the GitHub API using a PAT, and configures the runner (`--replace`, `--ephemeral`, `--disableupdate`).
 - The PAT is only present in the init container; the long-running runner process (and therefore Actions job steps) never inherits it.
-- The main container runs the runner with:
+- The main container runs `/runner/run.sh` with:
   - `LLM_BASE_URL=http://llamacpp.llamacpp.svc.cluster.local`
-  - `LLM_MODEL=Qwen3.8-27B`
+  - `LLM_MODEL=Qwen3.6-35B-A3B-131K`
 
-  `llm-tagger.js` in the bookmarks repo posts to `${LLM_BASE_URL}/v1/chat/completions` (OpenAI-compatible) when `LLM_TAGGING: true` is set by the workflow. llama.cpp serves that API over in-cluster DNS — no external route or public exposure needed. `LLM_MODEL` must be a llama.cpp **preset name** from `apps/llamacpp/config/config.ini` (e.g. `Qwen3.8-27B`), not the GGUF filename.
+  `llm-tagger.js` in the bookmarks repo posts to `${LLM_BASE_URL}/v1/chat/completions` (OpenAI-compatible) when `LLM_TAGGING: true` is set by the workflow. llama.cpp serves that API over in-cluster DNS — no external route or public exposure needed. `LLM_MODEL` must be a llama.cpp **preset name** from `apps/llamacpp/config/config.ini` (e.g. `Qwen3.6-35B-A3B-131K`), not the GGUF filename.
 - The image build needs no Docker daemon: the workflow downloads a pinned `crane` binary and pushes the static site directly to GHCR, which keeps the job compatible with the pod's read-only root filesystem and non-root security context.
 - Default runner labels `self-hosted`, `linux`, `x64` are added automatically by GitHub and are what the workflows match. Add custom labels by setting `RUNNER_LABELS` in `deployment.yaml`.
 
@@ -34,5 +34,6 @@ Both need the in-cluster llama.cpp service for tag generation.
 ## Notes
 
 - Registration tokens expire after one hour; the init container requests a new one on every pod start, so no manual re-registration is needed.
+- The runner is configured as **ephemeral** (`--ephemeral`) so each pod handles one job and exits cleanly; Kubernetes/Flux restarts it with a fresh registration. Automatic runner software updates are disabled (`--disableupdate`) because the image tag is the controlled update mechanism.
 - The runner has no Kubernetes ServiceAccount token (`automountServiceAccountToken: false`) and is limited by `cilium-network-policy.yaml` to DNS, the `llamacpp` Service (port 80), and external traffic (GitHub, npm, GHCR, crane download).
 - GitHub warns about self-hosted runners on public repos. The bookmarks workflows only run untrusted code (`pull_request`) on `ubuntu-latest`; the self-hosted jobs trigger only on pushes to `main` and manual dispatch. Keep it that way.

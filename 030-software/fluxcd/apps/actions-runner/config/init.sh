@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# The image mounts its runner files from a read-only layer. Copy them into the
-# emptyDir shared with the main container so config.sh/run.sh can write state.
-# cp -r /home/runner/ /runner/
+# The image ships runner files under /home/runner. The deployment mounts a
+# writable emptyDir at /runner, so copy the image contents there before
+# configuring; config.sh/run.sh write state next to themselves.
+cp -a /home/runner/. /runner/
+cd /runner
 
 repo="$GITHUB_REPOSITORY"
 if [[ "$GITHUB_PAT" == "CHANGE_ME" || -z "$GITHUB_PAT" ]]; then
@@ -35,12 +37,14 @@ args=(
   --url "https://github.com/$repo"
   --token "$token"
   --name "$RUNNER_NAME"
-  --work /home/runner/_work
+  --work /runner/_work
   --unattended
   --replace
+  --ephemeral
+  --disableupdate
 )
 if [[ -n "${RUNNER_LABELS:-}" ]]; then
   args+=( --labels "$RUNNER_LABELS" )
 fi
 
-/home/runner/config.sh "${args[@]}"
+./config.sh "${args[@]}"
