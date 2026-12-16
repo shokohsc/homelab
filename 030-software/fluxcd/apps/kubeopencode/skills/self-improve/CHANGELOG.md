@@ -109,3 +109,10 @@
   - What: Karakeep's `EMBEDDING_ENABLE_AUTO_INDEXING` defaults to false when `OLLAMA_BASE_URL` is set, and `EMBEDDING_DIMENSIONS` stayed at 1536 for a 768-dimension model, so semantic search was off.
   - Why: provider-specific defaults are easy to miss when only the model name and base URL are configured.
   - Benefit: self-hosted inference setups get working semantic features instead of silently disabled ones.
+
+## 2026-12-16
+
+- learned-rules: actions-runner init crashed because config.sh was run from the image path instead of the writable mounted workdir.
+  - What: copy runner files into the mounted emptyDir and execute config/run from that same mount in both containers.
+  - Why: read-only pod layouts with split mounts make the image's default runner path unwritable or missing from the running container.
+  - Benefit: self-hosted runner pods register and start reliably under strict security contexts.
