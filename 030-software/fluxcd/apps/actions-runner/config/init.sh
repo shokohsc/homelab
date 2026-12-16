@@ -4,7 +4,8 @@ set -euo pipefail
 # The image ships runner files under /home/runner. The deployment mounts a
 # writable emptyDir at /runner, so copy the image contents there before
 # configuring; config.sh/run.sh write state next to themselves.
-cp -a /home/runner/. /runner/
+umask 022
+cp -R /home/runner/. /runner/
 cd /runner
 
 repo="$GITHUB_REPOSITORY"
