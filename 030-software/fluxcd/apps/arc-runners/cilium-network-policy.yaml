@@ -1,7 +1,7 @@
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: actions-runner
+  name: arc-runners
 spec:
   endpointSelector: {}
   egress:
@@ -19,11 +19,11 @@ spec:
           rules:
             dns:
               - matchPattern: "*"
-    # Inference traffic: llama.cpp OpenAI-compatible API in the same cluster.
+    # Inference traffic: llama.cpp OpenAI-compatible API in-cluster.
     - toEndpoints:
         - matchLabels:
             io.kubernetes.pod.namespace: llamacpp
             app: llamacpp
-    # GitHub (registration + job traffic), npm registry, action downloads, etc.
+    # GitHub (runner registration/job traffic), npm registry, action downloads, etc.
     - toEntities:
         - world
