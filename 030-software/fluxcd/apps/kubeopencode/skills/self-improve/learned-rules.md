@@ -25,3 +25,4 @@
 - llama.cpp serves the OpenAI-compatible /v1/chat/completions API (not Ollama's /api/chat) and identifies models by preset name, not GGUF filename.
 - Package static files as an OCI image without a daemon via `crane append --oci-empty-base` then `crane mutate --set-platform` (an empty base has blank os/arch).
 - Registering a self-hosted runner needs a PAT with Administration:write (fine-grained) or repo scope; Actions:write returns 403.
+- Self-hosted runner pods must copy image runner files into the writable mounted workdir and run config/run from that same path.
