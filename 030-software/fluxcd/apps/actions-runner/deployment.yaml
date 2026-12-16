@@ -45,7 +45,7 @@ spec:
             - name: RUNNER_NAME
               value: bookmarks-llm
             - name: HOME
-              value: /home/runner
+              value: /runner
             - name: GITHUB_PAT
               valueFrom:
                 secretKeyRef:
@@ -59,7 +59,7 @@ spec:
               memory: 512Mi
           volumeMounts:
             - name: runner
-              mountPath: /home/runner
+              mountPath: /runner
             - name: scripts
               mountPath: /scripts
             - name: tmp
@@ -76,6 +76,7 @@ spec:
                 - ALL
           command:
             - /runner/run.sh
+          workingDir: /runner
           env:
             - name: HOME
               value: /runner
@@ -96,7 +97,7 @@ spec:
               memory: 2048Mi
           volumeMounts:
             - name: runner
-              mountPath: /home/runner
+              mountPath: /runner
             - name: tmp
               mountPath: /tmp
       volumes:
