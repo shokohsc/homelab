@@ -1,3 +1,10 @@
+## 2026-12-16
+
+- learned-rules: seed non-root writable mounts with a plain recursive copy.
+  - What: the actions-runner init container failed with `cp: preserving times for '/runner/.': Operation not permitted` while copying image files into an emptyDir.
+  - Why: `cp -a` preserves ownership and timestamps on the destination directory root, which the non-root pod user does not own.
+  - Benefit: runner pods register without metadata-preservation errors on strict security contexts.
+
 ## 2026-12-09
 
 - learned-rules: point local-inference clients at the API the server actually implements.

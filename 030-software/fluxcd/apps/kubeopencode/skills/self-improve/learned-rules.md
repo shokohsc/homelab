@@ -26,3 +26,4 @@
 - Package static files as an OCI image without a daemon via `crane append --oci-empty-base` then `crane mutate --set-platform` (an empty base has blank os/arch).
 - Registering a self-hosted runner needs a PAT with Administration:write (fine-grained) or repo scope; Actions:write returns 403.
 - Self-hosted runner pods must copy image runner files into the writable mounted workdir and run config/run from that same path.
+- Seed a non-root writable mount with a plain recursive copy; `cp -a` fails when it preserves ownership or times on a directory the pod user does not own.
