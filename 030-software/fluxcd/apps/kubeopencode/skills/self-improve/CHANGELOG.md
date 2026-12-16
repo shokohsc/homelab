@@ -19,6 +19,12 @@
   - What: the actions-runner init container got `curl: (22) ... 403` because the PAT only had Actions:write.
   - Why: `POST /repos/{owner}/{repo}/actions/runners/registration-token` requires Administration:write, not Actions:write.
   - Benefit: new runners register on first start instead of crash-looping on a documentation-only permissions mistake.
+## 2026-12-08
+
+- learned-rules: refined the entrypoint/read-only rule and added a stale-checkout rule.
+  - What: lidarr-on-steroids' hotio s6 init rewrites `/etc` as root, so the rootless rebuild replaced the s6 entrypoint with a non-root supervisor and the app moved to restricted PSS with `readOnlyRootFilesystem`; the first attempt also duplicated an app already merged on `origin/main` because the checkout was behind.
+  - Why: replacing the root init is the better fix when the image is ours, whereas a writable root is only a fallback for images we cannot rebuild; and branching from `origin/main` avoids duplicate PRs.
+  - Benefit: rebuildable images get read-only roots without gatekeeper exemptions, and app work extends what is already on `main`.
 
 ## 2026-12-07
 
