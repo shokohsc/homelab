@@ -3,9 +3,9 @@
 Ephemeral GitHub Actions runners managed by ARC (`gha-runner-scale-set`).
 
 - Namespace: `arc-runners` (restricted Pod Security labels)
-- Scale set name / `runs-on`: `talos-runner`
+- Scale set name / `runs-on`: `bookmarks-runner`
 - Target: `https://github.com/shokohsc/bookmarks`
-- Autoscaling: `minRunners: 0`, `maxRunners: 3`
+- Autoscaling: `minRunners: 0`, `maxRunners: 1`
 - No Docker-in-Docker; shell runner only (rootless BuildKit can be added as a separate scale set)
 
 ## Security
