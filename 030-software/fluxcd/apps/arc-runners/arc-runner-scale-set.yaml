@@ -1,0 +1,83 @@
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: actions-runner-controller
+spec:
+  interval: ${interval}
+  url: oci://ghcr.io/actions/actions-runner-controller-charts
+  layerSelector:
+    mediaType: "application/vnd.cncf.helm.chart.content.v1.tar+gzip"
+    operation: copy
+  ref:
+    semver: "^0.15.1"
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: gha-runner-scale-set
+spec:
+  interval: ${interval}
+  maxHistory: 1
+  chartRef:
+    kind: OCIRepository
+    name: actions-runner-controller
+  values:
+    githubConfigUrl: https://github.com/shokohsc/bookmarks
+    githubConfigSecret: github-auth
+
+    runnerScaleSetName: bookmarks-runner
+    minRunners: 0
+    maxRunners: 1
+
+    controllerServiceAccount:
+      name: arc-controller-gha-rs-controller
+      namespace: arc-system
+
+    containerMode:
+      type: ""
+
+    template:
+      spec:
+        automountServiceAccountToken: false
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 1001
+          runAsGroup: 1001
+          fsGroup: 1001
+          seccompProfile:
+            type: RuntimeDefault
+        containers:
+          - name: runner
+            image: ghcr.io/actions/actions-runner:2.338.2
+            command:
+              - /home/runner/run.sh
+            env:
+              - name: HOME
+                value: /home/runner
+              # llm-tagger.js in shokohsc/bookmarks posts to
+              # <LLM_BASE_URL>/v1/chat/completions (OpenAI-compatible).
+              - name: LLM_BASE_URL
+                value: http://llamacpp.llamacpp.svc.cluster.local
+              - name: LLM_MODEL
+                value: Qwen3.6-35B-A3B-131K
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: false
+              runAsNonRoot: true
+              capabilities:
+                drop:
+                  - ALL
+            resources:
+              requests:
+                cpu: 250m
+                memory: 512Mi
+              limits:
+                memory: 4Gi
+            volumeMounts:
+              - name: work
+                mountPath: /home/runner/_work
+        volumes:
+          - name: work
+            emptyDir:
+              sizeLimit: 5Gi
