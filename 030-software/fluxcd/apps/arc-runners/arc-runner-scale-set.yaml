@@ -32,7 +32,7 @@ spec:
     maxRunners: 1
 
     controllerServiceAccount:
-      name: arc-controller-gha-rs-controller
+      name: gha-runner-scale-set-controller-gha-rs-controller
       namespace: arc-system
 
     containerMode:
