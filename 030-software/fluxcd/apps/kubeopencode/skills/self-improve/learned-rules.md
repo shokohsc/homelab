@@ -29,3 +29,4 @@
 - Seed a non-root writable mount with a plain recursive copy; `cp -a` fails when it preserves ownership or times on a directory the pod user does not own.
 - Images whose entrypoint rewrites bundled files cannot use readOnlyRootFilesystem as-is; if you can't rebuild, keep the root writable with a gatekeeper ignore, otherwise replace the root init with a non-root supervisor that writes only to volumes and /tmp.
 - Fetch origin and branch from origin/main before adding an app; the checkout can lag and the app may already be merged, so extend the existing manifests instead of opening a duplicate.
+- Render both charts and compare generated names when one chart binds RBAC to another chart's service account; a stale explicit name binds the role to a non-existent account and leaves secret access denied.
