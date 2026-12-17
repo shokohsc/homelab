@@ -17,7 +17,7 @@ configMapGenerator:
   - ./config/vector.yaml
 generatorOptions:
   disableNameSuffixHash: true
-commonLabels:
+labels:
   app: kubernetes-event-exporter
 
 patches:
