@@ -1,3 +1,10 @@
+## 2026-12-17
+
+- learned-rules: render both charts when one chart references another chart's generated service account.
+  - What: the ARC runner scale set's `controllerServiceAccount.name` pointed at a stale name, so its RoleBinding granted secret access to a non-existent account and the controller got `secrets "github-auth" is forbidden`.
+  - Why: Helm does not validate RoleBinding subjects, so the wrong service account name renders cleanly and only fails at runtime.
+  - Benefit: the controller can read the runner auth secret, and future cross-namespace RBAC wiring is checked before deployment.
+
 ## 2026-12-16
 
 - learned-rules: seed non-root writable mounts with a plain recursive copy.
