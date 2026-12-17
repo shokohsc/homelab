@@ -73,6 +73,8 @@ spec:
           volumeMounts:
             - name: temp
               mountPath: /home/coder
+            - name: temp
+              mountPath: /tmp
             - name: data
               mountPath: /home/coder/data
             - name: shared
