@@ -49,6 +49,8 @@ spec:
               subPath: Caddyfile
             - mountPath: /etc/ssl/certs
               name: tls
+            - mountPath: /data/caddy
+              name: temp
           startupProbe:
             tcpSocket:
               port: https
@@ -65,6 +67,8 @@ spec:
             limits:
               memory: 64Mi
       volumes:
+        - name: temp
+          emptyDir: {}
         - name: config
           configMap:
             name: config
