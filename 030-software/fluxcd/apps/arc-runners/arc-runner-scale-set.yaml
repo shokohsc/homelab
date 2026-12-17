@@ -1,40 +1,34 @@
 ---
 apiVersion: source.toolkit.fluxcd.io/v1
-kind: HelmRepository
+kind: OCIRepository
 metadata:
   name: actions-runner-controller
 spec:
-  type: oci
+  interval: ${interval}
   url: oci://ghcr.io/actions/actions-runner-controller-charts
-  interval: 1h
+  layerSelector:
+    mediaType: "application/vnd.cncf.helm.chart.content.v1.tar+gzip"
+    operation: copy
+  ref:
+    semver: "^0.15.1"
 ---
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
-  name: arc-runner-set
+  name: gha-runner-scale-set
 spec:
-  interval: 30m
+  interval: ${interval}
   maxHistory: 1
-  chart:
-    spec:
-      chart: gha-runner-scale-set
-      version: "0.15.1"
-      sourceRef:
-        kind: HelmRepository
-        name: actions-runner-controller
-  install:
-    remediation:
-      retries: 3
-  upgrade:
-    remediation:
-      retries: 3
+  chartRef:
+    kind: OCIRepository
+    name: actions-runner-controller
   values:
     githubConfigUrl: https://github.com/shokohsc/bookmarks
     githubConfigSecret: github-auth
 
-    runnerScaleSetName: talos-runner
+    runnerScaleSetName: bookmarks-runner
     minRunners: 0
-    maxRunners: 3
+    maxRunners: 1
 
     controllerServiceAccount:
       name: arc-controller-gha-rs-controller
@@ -86,4 +80,4 @@ spec:
         volumes:
           - name: work
             emptyDir:
-              sizeLimit: 10Gi
+              sizeLimit: 5Gi

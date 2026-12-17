@@ -1,35 +1,27 @@
 ---
 apiVersion: source.toolkit.fluxcd.io/v1
-kind: HelmRepository
+kind: OCIRepository
 metadata:
   name: actions-runner-controller
 spec:
-  type: oci
+  interval: ${interval}
   url: oci://ghcr.io/actions/actions-runner-controller-charts
-  interval: 1h
+  layerSelector:
+    mediaType: "application/vnd.cncf.helm.chart.content.v1.tar+gzip"
+    operation: copy
+  ref:
+    semver: "^0.15.1"
 ---
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
-  name: arc-controller
+  name: gha-runner-scale-set-controller
 spec:
-  interval: 30m
+  interval: ${interval}
   maxHistory: 1
-  chart:
-    spec:
-      chart: gha-runner-scale-set-controller
-      version: "0.15.1"
-      sourceRef:
-        kind: HelmRepository
-        name: actions-runner-controller
-  install:
-    crds: CreateReplace
-    remediation:
-      retries: 3
-  upgrade:
-    crds: CreateReplace
-    remediation:
-      retries: 3
+  chartRef:
+    kind: OCIRepository
+    name: actions-runner-controller
   values:
     podSecurityContext:
       runAsNonRoot: true
@@ -48,7 +40,6 @@ spec:
     resources:
       requests:
         cpu: 100m
-        memory: 128Mi
       limits:
         memory: 256Mi
     flags:
@@ -76,6 +67,5 @@ spec:
             resources:
               requests:
                 cpu: 50m
-                memory: 64Mi
               limits:
                 memory: 128Mi
