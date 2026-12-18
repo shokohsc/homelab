@@ -1,0 +1,19 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: qbittorrent
+resources:
+  - namespace.yaml
+  - deployment.yaml
+  - pvc.yaml
+  - service.yaml
+  - http-route.yaml
+  - cilium-network-policy.yaml
+configMapGenerator:
+- name: config
+  files:
+  - ./config/qBittorrent.conf
+generatorOptions:
+  disableNameSuffixHash: true
+
+# https://github.com/qbittorrent/qBittorrent/issues/10077#issuecomment-469754295
+# Also, need to fix that stalled, reset to 0, then start again downloading each torrent

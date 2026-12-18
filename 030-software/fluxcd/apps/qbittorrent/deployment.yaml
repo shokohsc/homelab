@@ -1,0 +1,99 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: qbittorrent
+  labels:
+    stateful: "true"
+  annotations:
+    configmap.reloader.stakater.com/reload: config
+spec:
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: qbittorrent
+  template:
+    metadata:
+      annotations:
+        routed-gateway: "true"
+      labels:
+        app: qbittorrent
+        policy.gatekeeper.sh/ignore: "true"
+        routed-gateway: "true"
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+        fsGroupChangePolicy: OnRootMismatch
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                topologyKey: kubernetes.io/hostname
+                labelSelector:
+                  matchLabels:
+                    app: qbittorrent
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: qbittorrent
+      containers:
+      - name: qbittorrent
+        image: ghcr.io/home-operations/qbittorrent:5.3.1
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          capabilities:
+            drop:
+              - ALL
+        ports:
+        - name: http
+          containerPort: 8080
+          protocol: TCP
+        volumeMounts:
+        - mountPath: /config
+          name: data
+        - mountPath: /downloads/complete
+          name: nfs-downloads
+        - mountPath: /config/qBittorrent/qBittorrent.conf
+          name: config
+          subPath: qBittorrent.conf
+          readOnly: true
+        startupProbe:
+          tcpSocket:
+            port: http
+        livenessProbe:
+          tcpSocket:
+            port: http
+        readinessProbe:
+          httpGet:
+            path: /
+            port: http
+        resources:
+          limits:
+            memory: 1024M
+          requests:
+            cpu: 100m
+            memory: 64M
+      volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: data
+      - name: nfs-downloads
+        nfs:
+          path: /qbittorrent
+          server: ${nfsDownloadsServer}
+      - configMap:
+          name: config
+        name: config
