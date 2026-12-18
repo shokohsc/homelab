@@ -71,6 +71,8 @@ spec:
           name: config
           subPath: qBittorrent.conf
           readOnly: true
+        - mountPath: /config/qBittorrent/logs
+          name: temp
         startupProbe:
           tcpSocket:
             port: http
@@ -98,3 +100,5 @@ spec:
       - configMap:
           name: config
         name: config
+      - name: temp
+        emptyDir: {}
