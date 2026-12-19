@@ -29,6 +29,15 @@ spec:
             - port: "8112"
     - toEndpoints:
         - matchLabels:
+            app: qbittorrent
+            io.kubernetes.pod.namespace: qbittorrent
+      toPorts:
+        - ports:
+            - port: "4789"
+        - ports:
+            - port: "8080"
+    - toEndpoints:
+        - matchLabels:
             app: api
             io.kubernetes.pod.namespace: sidekick
       toPorts:
