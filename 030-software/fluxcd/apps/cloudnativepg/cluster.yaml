@@ -6,7 +6,7 @@ metadata:
   labels:
     stateful: "true"
 spec:
-  instances: 3
+  instances: 1
   # postgresql:
   #   parameters:
   #     shared_buffers: 256MB
