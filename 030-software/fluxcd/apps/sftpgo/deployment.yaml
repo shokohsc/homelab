@@ -7,6 +7,7 @@ metadata:
     nfs-genji: "true"
     nfs-hanzo: "true"
     nfs-downloads: "true"
+    postgres: "true"
 spec:
   revisionHistoryLimit: 0
   strategy:

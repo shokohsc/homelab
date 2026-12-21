@@ -3,6 +3,8 @@ kind: Deployment
 apiVersion: apps/v1
 metadata:
   name: vpn
+  labels:
+    postgres: "true"
   annotations:
     configmap.reloader.stakater.com/reload: common-env,config
 spec:

@@ -4,6 +4,7 @@ kind: Deployment
 metadata:
   name: vaultwarden
   labels:
+    postgres: "true"
     stateful: "true"
 spec:
   revisionHistoryLimit: 0

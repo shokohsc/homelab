@@ -29,6 +29,8 @@ spec:
               kind: Deployment
               metadata:
                 name: all
+                labels:
+                  postgres: "true"
               spec:
                 revisionHistoryLimit: 0
             target:

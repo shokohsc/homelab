@@ -4,6 +4,7 @@ kind: Deployment
 metadata:
   name: lychee
   labels:
+    postgres: "true"
     stateful: "true"
     nfs-genji: "true"
 spec:

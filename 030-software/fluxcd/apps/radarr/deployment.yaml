@@ -2,6 +2,8 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: radarr
+  labels:
+    postgres: "true"
   annotations:
     secret.reloader.stakater.com/reload: radarr
     configmap.reloader.stakater.com/reload: config
