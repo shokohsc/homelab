@@ -21,7 +21,7 @@
     "030-software/fluxcd/requirements/**",
     "030-software/talos/**"
   ],
- "automergeType": "pr",
+  "automergeType": "pr",
   "packageRules": [
     {
       "automerge": true,
