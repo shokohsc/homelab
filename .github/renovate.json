@@ -21,9 +21,11 @@
     "030-software/fluxcd/requirements/**",
     "030-software/talos/**"
   ],
+ "automergeType": "pr",
   "packageRules": [
     {
       "automerge": true,
+      "automergeType": "pr",
       "ignoreTests": true,
       "labels": ["renovate/patch"],
       "matchUpdateTypes": ["patch"]
