@@ -46,7 +46,7 @@ spec:
               app: sftpgo
       containers:
         - name: sftpgo
-          image: ghcr.io/drakkan/sftpgo:v2.7.6-distroless-slim
+          image: ghcr.io/drakkan/sftpgo:v2.8.0-distroless-slim
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
