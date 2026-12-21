@@ -4,6 +4,7 @@ metadata:
   name: sonarr
   labels:
     app: sonarr
+    postgres: "true"
   annotations:
     secret.reloader.stakater.com/reload: sonarr
     configmap.reloader.stakater.com/reload: config

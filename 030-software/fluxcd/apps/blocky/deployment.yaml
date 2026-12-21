@@ -3,6 +3,8 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: blocky
+  labels:
+    postgres: "true"
   annotations:
     configmap.reloader.stakater.com/reload: config
 spec:

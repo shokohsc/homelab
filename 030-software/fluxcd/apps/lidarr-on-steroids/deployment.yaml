@@ -8,6 +8,7 @@ metadata:
     configmap.reloader.stakater.com/reload: config
   labels:
     nfs-genji: "true"
+    postgres: "true"
     stateful: "true"
 spec:
   revisionHistoryLimit: 0

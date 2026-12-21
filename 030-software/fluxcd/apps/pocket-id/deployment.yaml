@@ -5,6 +5,7 @@ metadata:
   annotations:
     secret.reloader.stakater.com/reload: pocket-id
   labels:
+    postgres: "true"
     stateful: "true"
 spec:
   strategy:
