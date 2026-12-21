@@ -76,4 +76,4 @@ spec:
       volumes:
         - name: assets
           image:
-            reference: electh/reactflux:2026.10.31
+            reference: electh/reactflux:2026.12.19
