@@ -41,7 +41,7 @@ spec:
               app: syslog
       containers:
         - name: syslog
-          image: balabit/syslog-ng:4.12.0
+          image: balabit/syslog-ng:4.13.1
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
