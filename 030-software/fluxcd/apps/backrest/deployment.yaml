@@ -44,7 +44,7 @@ spec:
               app: backrest
       containers:
         - name: backrest
-          image: ghcr.io/garethgeorge/backrest:v1.14.1-alpine
+          image: ghcr.io/garethgeorge/backrest:v1.15.1-alpine
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
