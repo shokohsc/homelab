@@ -40,7 +40,7 @@ spec:
               app: cloudflared
       containers:
         - name: cloudflared
-          image: cloudflare/cloudflared:2026.10.7
+          image: cloudflare/cloudflared:2026.12.2
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
