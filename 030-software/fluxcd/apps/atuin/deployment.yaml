@@ -44,7 +44,7 @@ spec:
               app: atuin
       containers:
         - name: atuin
-          image: ghcr.io/atuinsh/atuin:18.23.0
+          image: ghcr.io/atuinsh/atuin:18.29.0
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
