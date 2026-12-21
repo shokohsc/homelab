@@ -59,6 +59,8 @@ spec:
               value: "true"
             - name: MEILI_MASTER_KEY
               value: "qmYF/hseka0kMHX6uDSZIgUlyA9FHzpYMQZkC3p31eFgtyuX"
+            - name: MEILI_UPGRADE_DB
+              value: "true"
           ports:
             - name: http
               protocol: TCP
