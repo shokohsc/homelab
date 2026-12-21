@@ -43,7 +43,7 @@ spec:
               app: meilisearch
       containers:
         - name: meilisearch
-          image: getmeili/meilisearch:v1.54.3
+          image: getmeili/meilisearch:v1.60.2
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
