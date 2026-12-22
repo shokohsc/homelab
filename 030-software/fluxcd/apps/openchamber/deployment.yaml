@@ -42,6 +42,7 @@ spec:
           labelSelector:
             matchLabels:
               app: openchamber
+      enableServiceLinks: false
       containers:
         - name: openchamber
           image: ghcr.io/openchamber/openchamber:2.11.2
