@@ -42,7 +42,7 @@ spec:
               app: browserless
       containers:
         - name: browserless
-          image: ghcr.io/browserless/chromium:v2.66.1
+          image: ghcr.io/browserless/chromium:v2.67.0
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
