@@ -43,7 +43,7 @@ spec:
               app: swingmusic
       containers:
         - name: swingmusic
-          image: ghcr.io/swingmx/swingmusic:v3.0.0
+          image: ghcr.io/swingmx/swingmusic:v3.1.0
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
