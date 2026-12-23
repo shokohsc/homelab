@@ -85,7 +85,7 @@ resources:
   # - postal
   - prowlarr
   - proxmox
-  - qbittorrent
+  # - qbittorrent
   - quakejs
   - radarr
   - radio
