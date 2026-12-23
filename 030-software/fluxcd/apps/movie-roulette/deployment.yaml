@@ -43,7 +43,7 @@ spec:
               app: movie-roulette
       containers:
         - name: movie-roulette
-          image: ghcr.io/sahara101/movie-roulette:v5.5.7
+          image: ghcr.io/sahara101/movie-roulette:v5.5.8
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
