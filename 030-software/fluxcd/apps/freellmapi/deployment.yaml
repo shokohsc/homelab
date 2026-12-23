@@ -45,7 +45,7 @@ spec:
               app: freellmapi
       containers:
         - name: freellmapi
-          image: ghcr.io/tashfeenahmed/freellmapi:v0.16.81
+          image: ghcr.io/tashfeenahmed/freellmapi:v0.16.82
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
