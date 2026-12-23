@@ -39,7 +39,7 @@ spec:
               app: web-check
       containers:
         - name: web-check
-          image: ghcr.io/lissy93/web-check:2.4.9
+          image: ghcr.io/lissy93/web-check:2.4.10
           imagePullPolicy: Always
           securityContext:
             allowPrivilegeEscalation: false
