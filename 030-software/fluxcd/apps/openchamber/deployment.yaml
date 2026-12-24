@@ -45,7 +45,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: openchamber
-          image: ghcr.io/openchamber/openchamber:2.11.2
+          image: ghcr.io/openchamber/openchamber:2.12.0
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
