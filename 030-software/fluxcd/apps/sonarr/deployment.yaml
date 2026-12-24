@@ -44,7 +44,7 @@ spec:
               app: sonarr
       containers:
         - name: sonarr
-          image: ghcr.io/home-operations/sonarr:4.0.20
+          image: ghcr.io/home-operations/sonarr:5.0.0
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
