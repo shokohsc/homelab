@@ -75,4 +75,4 @@ spec:
       volumes:
         - name: assets
           image:
-            reference: ghcr.io/pdfcrafttool/pdfcraft:latest@sha256:d99b9fd0f5575d57b8049699b2826f52e12a69e144c02ff1d770517005484aed
+            reference: ghcr.io/pdfcrafttool/pdfcraft:latest@sha256:9064890e61616256e668d81a76e30022764f4b23d4dd4c38676c797ba7b539fb
