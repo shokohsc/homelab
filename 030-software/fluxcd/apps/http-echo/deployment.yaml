@@ -39,7 +39,7 @@ spec:
               app: http-echo
       containers:
         - name: http-echo
-          image: mendhak/http-https-echo:42
+          image: mendhak/http-https-echo:44
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
