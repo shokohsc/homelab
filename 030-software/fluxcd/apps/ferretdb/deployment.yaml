@@ -25,7 +25,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: ferretdb
-          image: ghcr.io/wekan/ferretdb:v1.138.0
+          image: ghcr.io/wekan/ferretdb:v1.141.0
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
