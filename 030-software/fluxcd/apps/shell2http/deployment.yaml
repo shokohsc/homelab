@@ -40,7 +40,7 @@ spec:
               app: shell2http
       containers:
         - name: shell2http
-          image: msoap/shell2http:1.17.0
+          image: msoap/shell2http:1.18.0
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
