@@ -45,7 +45,7 @@ spec:
               app: deluge
       containers:
       - name: deluge
-        image: lscr.io/linuxserver/deluge:2.2.0
+        image: lscr.io/linuxserver/deluge:2.2.0@sha256:3556f1100d9ea06c26db0daf3cf395eb615355fde0526cdbf5520114be457752
         # securityContext:
         #   allowPrivilegeEscalation: false
         #   readOnlyRootFilesystem: true
