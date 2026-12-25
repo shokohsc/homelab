@@ -38,9 +38,9 @@ spec:
   values:
     commonLabels:
       stateful: "true"
-    dataStorage:
+    persistence:
       enabled: true
-      requestedSize: 10Gi
+      size: 1Gi
     deploymentStrategy: Recreate
     auth:
       enabled: false
