@@ -45,7 +45,7 @@ spec:
               app: lychee
       containers:
         - name: lychee
-          image: lycheeorg/lychee:v7.13.2
+          image: lycheeorg/lychee:v8.0.0
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
