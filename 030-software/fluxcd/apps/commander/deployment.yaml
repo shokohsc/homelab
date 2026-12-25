@@ -43,7 +43,7 @@ spec:
               app: commander
       containers:
         - name: commander
-          image: ghcr.io/coderaiser/cloudcmd:19.25.4-slim
+          image: ghcr.io/coderaiser/cloudcmd:20.0.2-slim
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
