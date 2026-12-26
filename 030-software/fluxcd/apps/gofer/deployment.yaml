@@ -43,7 +43,7 @@ spec:
               app: gofer
       containers:
         - name: gofer
-          image: ghcr.io/cristianadrielbraun/gofer:0.28.0
+          image: ghcr.io/cristianadrielbraun/gofer:0.29.0
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
