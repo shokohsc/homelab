@@ -1,5 +1,23 @@
 # CloudNativePG `main` runbook
 
+## Backups
+
+The `postgres-backup` CronJob in `cnpg-system` runs daily at 04:00 UTC and dumps every
+non-template database of the `main` cluster (custom compressed `pg_dump` format) to the
+genji NFS `/backups` export:
+
+```
+/backups/postgresql/<database>/<database>-<YYYYMMDDTHHMMSSZ>.dump
+```
+
+Dumps older than 14 days are pruned automatically per database. To restore a database:
+
+```sh
+pg_restore --host=main-rw.cnpg-system.svc.cluster.local --username=postgres \
+  --dbname=<database> --clean --if-exists --no-owner --no-acl \
+  /backups/postgresql/<database>/<database>-<timestamp>.dump
+```
+
 ## main-2 stuck NotReady (pg_rewind loop)
 
 ### Symptoms
