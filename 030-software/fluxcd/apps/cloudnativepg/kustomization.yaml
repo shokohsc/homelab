@@ -7,6 +7,8 @@ resources:
   # - http-route.yaml
   # - rbac.yaml
   - cluster.yaml
+  - backup-configmap.yaml
+  - backup-cronjob.yaml
   # - routes.yaml
   - secret.yaml
   - database-roles/atuin.yaml
