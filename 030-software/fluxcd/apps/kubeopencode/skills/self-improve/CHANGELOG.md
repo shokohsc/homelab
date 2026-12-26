@@ -1,3 +1,10 @@
+## 2026-12-26
+
+- learned-rules: back up CNPG databases to NFS with a `pg_dump` CronJob instead of native barman object-store backups.
+  - What: a task required CloudNativePG backups for every database on the genji NFS server; CNPG `Backup`/`ScheduledBackup` only write to S3/Azure/GCS or CSI volume snapshots, so the solution discovers non-template databases via `pg_database`, dumps each to `/backups/postgresql/<db>/` on `genji.${domain}` NFS, and reads the existing SOPS `postgres` secret via `secretKeyRef`.
+  - Why: pointing CNPG at an NFS export is impossible without an S3 gateway, and creating 26 new SOPS secrets would be unmaintainable when the superuser secret is already present.
+  - Benefit: per-database backups land directly on NFS with zero new secrets and automatically cover databases added later.
+
 ## 2026-12-17
 
 - learned-rules: render both charts when one chart references another chart's generated service account.
