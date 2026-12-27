@@ -89,7 +89,8 @@ spec:
                 value: Qwen3.6-35B-A3B-131K
             securityContext:
               allowPrivilegeEscalation: false
-              readOnlyRootFilesystem: true
+              # Runner writes config/diagnostics/toolcache under $HOME.
+              readOnlyRootFilesystem: false
               runAsNonRoot: true
               capabilities:
                 drop:
