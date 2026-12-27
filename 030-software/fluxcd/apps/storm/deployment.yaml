@@ -51,7 +51,7 @@ spec:
               - ALL
         env:
         - name: DELUGE_RPC_HOSTNAME
-          value: deluge.deluge
+          value: deluge.deluge.svc.cluster.local
         - name: DELUGE_RPC_PORT
           value: "58846"
         - name: DELUGE_RPC_USERNAME
