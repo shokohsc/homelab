@@ -41,7 +41,7 @@ spec:
               app: adminer
       containers:
         - name: adminer
-          image: adminer:6.3.2-standalone
+          image: adminer:6.3.4-standalone
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
