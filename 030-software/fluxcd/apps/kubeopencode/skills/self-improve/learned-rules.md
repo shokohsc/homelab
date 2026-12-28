@@ -19,6 +19,7 @@
 - Apps that generate signing keys on first start must persist them on a volume; losing them invalidates every token/cert signed with them after a restart.
 - When a gateway terminates TLS, override container commands that hardcode TLS keyfiles to plain HTTP and point client-facing URL/port env vars at the external endpoint.
 - Copy-pasted workload blocks (affinity, topology spread) often keep the source app's labels; verify every selector matches the workload's own pods.
+- CNPG's native `barmanObjectStore` backups require S3/Azure/GCS, so back up to an NFS export with a `pg_dump` CronJob that discovers databases from `pg_database` and references the existing superuser secret instead of creating new SOPS secrets.
 - Features that default on only for the default AI provider silently disable when a self-hosted provider is set; explicitly set the enable flag and the model's dimensions.
 - A non-root image that binds port 80 through a file capability needs allowPrivilegeEscalation: true; no_new_privs discards file capabilities.
 - Images whose entrypoint rewrites bundled files cannot use readOnlyRootFilesystem; keep the root writable and add the matching gatekeeper ignore label.
