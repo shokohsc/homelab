@@ -53,7 +53,7 @@ spec:
                 - name: BACKUP_DIR
                   value: /backups/postgresql
                 - name: RETENTION_DAYS
-                  value: "14"
+                  value: "7"
               volumeMounts:
                 - name: scripts
                   mountPath: /bin/backup.sh
@@ -76,6 +76,6 @@ spec:
             - name: backups
               nfs:
                 server: genji.${domain}
-                path: /backups
+                path: /shared/backups/postgres
             - name: tmp
               emptyDir: {}
