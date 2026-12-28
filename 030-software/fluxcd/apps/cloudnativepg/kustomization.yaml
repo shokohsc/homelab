@@ -2,10 +2,7 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: cnpg-system
 resources:
-  # - deployment.yaml
-  # - service.yaml
-  # - http-route.yaml
-  # - rbac.yaml
+  - cronjob.yaml
   - cluster.yaml
   - backup-configmap.yaml
   - backup-cronjob.yaml
@@ -34,3 +31,11 @@ resources:
   - database-roles/vaultwarden.yaml
   - database-roles/whsah.yaml
   # - pooler.yaml
+configMapGenerator:
+- name: config
+  files:
+  - ./config/backup.sh
+generatorOptions:
+  disableNameSuffixHash: true
+  annotations:
+    kustomize.toolkit.fluxcd.io/substitute: disabled

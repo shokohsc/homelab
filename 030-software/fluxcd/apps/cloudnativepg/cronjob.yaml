@@ -2,7 +2,7 @@
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: postgres-backup
+  name: backup
 spec:
   schedule: "0 4 * * *"
   concurrencyPolicy: Forbid
@@ -71,7 +71,7 @@ spec:
           volumes:
             - name: scripts
               configMap:
-                name: postgres-backup
+                name: config
                 defaultMode: 0755
             - name: backups
               nfs:
