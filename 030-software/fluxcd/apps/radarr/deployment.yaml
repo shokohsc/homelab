@@ -45,7 +45,7 @@ spec:
               app: radarr
       containers:
         - name: radarr
-          image: ghcr.io/home-operations/radarr:7.1.2
+          image: ghcr.io/home-operations/radarr:7.2.0
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
