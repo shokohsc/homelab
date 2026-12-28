@@ -4,8 +4,6 @@ namespace: cnpg-system
 resources:
   - cronjob.yaml
   - cluster.yaml
-  - backup-configmap.yaml
-  - backup-cronjob.yaml
   # - routes.yaml
   - secret.yaml
   - database-roles/atuin.yaml
