@@ -27,7 +27,7 @@ spec:
     server:
       extraLabels:
         stateful: "true"
-      retentionPeriod: 48h
+      retentionPeriod: 24h
       scrape:
         enabled: true
         extraScrapeConfigs:
