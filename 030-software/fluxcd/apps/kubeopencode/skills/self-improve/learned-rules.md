@@ -31,3 +31,4 @@
 - Images whose entrypoint rewrites bundled files cannot use readOnlyRootFilesystem as-is; if you can't rebuild, keep the root writable with a gatekeeper ignore, otherwise replace the root init with a non-root supervisor that writes only to volumes and /tmp.
 - Fetch origin and branch from origin/main before adding an app; the checkout can lag and the app may already be merged, so extend the existing manifests instead of opening a duplicate.
 - Render both charts and compare generated names when one chart binds RBAC to another chart's service account; a stale explicit name binds the role to a non-existent account and leaves secret access denied.
+- When selecting databases for backups, validate the allowlist against the live catalog and account for app-created data databases (e.g. `*-main`) alongside disposable log databases (e.g. `*-logs`).
