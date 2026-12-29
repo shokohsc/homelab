@@ -2,15 +2,18 @@
 
 ## Backups
 
-The `postgres-backup` CronJob in `cnpg-system` runs daily at 04:00 UTC and dumps every
-non-template database of the `main` cluster (custom compressed `pg_dump` format) to the
-genji NFS `/backups` export:
+The `backup` CronJob in `cnpg-system` runs daily at 04:00 UTC and dumps the databases
+listed in `BACKUP_DATABASES` (cronjob.yaml) of the `main` cluster (custom compressed
+`pg_dump` format) to the genji NFS `/backups` export. Disposable databases (`blocky`,
+`gatus`, `*-logs`) are excluded; edit the comma-separated `BACKUP_DATABASES` value to
+select which databases are backed up. If unset, all non-template databases are dumped.
 
 ```
 /backups/postgresql/<database>/<database>-<YYYYMMDDTHHMMSSZ>.dump
 ```
 
-Dumps older than 14 days are pruned automatically per database. To restore a database:
+Dumps older than 7 days (`RETENTION_DAYS`) are pruned automatically per selected
+database. Existing dumps of deselected databases are not pruned. To restore a database:
 
 ```sh
 pg_restore --host=main-rw.cnpg-system.svc.cluster.local --username=postgres \

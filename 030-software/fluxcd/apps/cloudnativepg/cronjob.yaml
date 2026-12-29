@@ -54,6 +54,8 @@ spec:
                   value: /backups/postgresql
                 - name: RETENTION_DAYS
                   value: "7"
+                - name: BACKUP_DATABASES
+                  value: "atuin,buzz,dossier,ferretdb,jobnavigator,kaneo,kubeopencode,lidarr-main,lychee,maddy,matrix,miniflux,pocket-id,prowlarr-main,radarr-main,sftpgo,sidekick,sonarr-main,vaultwarden,whsah"
               volumeMounts:
                 - name: scripts
                   mountPath: /bin/backup.sh
