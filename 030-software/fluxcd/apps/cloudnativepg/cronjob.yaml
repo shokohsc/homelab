@@ -55,7 +55,7 @@ spec:
                 - name: RETENTION_DAYS
                   value: "7"
                 - name: BACKUP_DATABASES
-                  value: "atuin,buzz,dossier,ferretdb,jobnavigator,kaneo,kubeopencode,lidarr-main,lychee,maddy,matrix,miniflux,pocket-id,prowlarr-main,radarr-main,sftpgo,sidekick,sonarr-main,vaultwarden,whsah"
+                  value: "atuin,buzz,dossier,kaneo,maddy,miniflux,pocket-id,radarr-main,sftpgo,sonarr-main,vaultwarden"
               volumeMounts:
                 - name: scripts
                   mountPath: /bin/backup.sh
