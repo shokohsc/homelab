@@ -1,3 +1,10 @@
+## 2026-12-29
+
+- learned-rules: validate backup database allowlists against the live catalog and include app-created data databases.
+  - What: the CNPG backup CronJob moved from dumping every non-template database to an explicit `BACKUP_DATABASES` allowlist; *arr apps create their own `*-main` and `*-logs` databases outside the declarative `Database` resources, so the allowlist must include `*-main` while skipping `*-logs`, `blocky`, and `gatus`.
+  - Why: deriving the selection only from Git's `Database` manifests would silently drop live application state, while trusting an unvalidated allowlist would dump or fail on non-existent or unsafe names.
+  - Benefit: backups cover every data-bearing database, avoid disposable logs, and surface typos as warnings without failing the whole job.
+
 ## 2026-12-26
 
 - learned-rules: back up CNPG databases to NFS with a `pg_dump` CronJob instead of native barman object-store backups.
