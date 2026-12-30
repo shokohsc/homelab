@@ -44,7 +44,7 @@ spec:
               app: motrix
       containers:
         - name: motrix
-          image: ghcr.io/agalwood/motrix-server:2.7.2
+          image: ghcr.io/agalwood/motrix-server:2.7.3
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
