@@ -44,7 +44,7 @@ spec:
                     app: relay
       containers:
         - name: relay
-          image: ghcr.io/block/buzz:0.4.0
+          image: ghcr.io/block/buzz:0.5.0
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
