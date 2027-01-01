@@ -21,7 +21,7 @@ spec:
               type: RuntimeDefault
           containers:
             - name: renovate
-              image: ghcr.io/renovatebot/renovate:45.60.6
+              image: ghcr.io/renovatebot/renovate:45.60.7
               securityContext:
                 allowPrivilegeEscalation: false
                 readOnlyRootFilesystem: true
