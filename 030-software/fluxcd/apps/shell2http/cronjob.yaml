@@ -7,7 +7,7 @@ spec:
   schedule: "*/10 * * * *"
   successfulJobsHistoryLimit: 0
   failedJobsHistoryLimit: 1
-  concurrencyPolicy: Forbid
+  concurrencyPolicy: Replace
   jobTemplate:
     spec:
       backoffLimit: 0
